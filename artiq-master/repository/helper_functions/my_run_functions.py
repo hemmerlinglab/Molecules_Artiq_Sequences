@@ -21,7 +21,7 @@ def my_run_slowing_Siglent(self):
     AMP_MIN  =  10.0
     FREQ_AOM =  85.0
 
-    WAVELENGTH = 400e-9
+    WAVELENGTH = 403e-9
 
     BEAM_ANGLE = 135.0 * np.pi/180.0
 
@@ -108,14 +108,14 @@ def my_run_slowing_Siglent(self):
                 Omega_a_stop = 10.0
 
             program_siglent_ramp(self,
-                    channel = 1,
+                    channel = 2,
                     start_freq = Omega_b_start, 
                     stop_freq = Omega_a_stop, 
                     duration = self.slowing_laser_duration * ms
                     )
-            self.awg.on(channel = 1)
+            self.awg.on(channel = 2)
 
-            self.awg.send(f'C{1}:BTWV STATE,ON')  # Turn burst mode ON
+            self.awg.send(f'C{2}:BTWV STATE,ON')  # Turn burst mode ON
           
             ###########################################################
             # Loop over averages for each set point
@@ -170,7 +170,6 @@ def my_run_slowing_Siglent(self):
     
                            update_data_sets(self, counter, my_ind)
     
-                    
 
                 # counter needs to be reset to not count configurations double
                 counter += 1

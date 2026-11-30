@@ -148,7 +148,7 @@ def prepare_awg(self):
 
         self.awg.set_load(channel = channel, load = '50')
 
-        self.awg.set_max_amplitude(amplitude = 640e-3)
+        # self.awg.set_max_amplitude(amplitude = 640e-3)
 
 
 
@@ -186,6 +186,7 @@ def program_siglent_ramp(self,
             )
 
     self.awg.start_awg(channel, trigger = 'EXT')
+    
 
     # if start < stop:
     #     self.awg.set_sweep(channel = 1, start = start * 1e6, stop = stop * 1e6, duration = duration, direction = 'DOWN', trigger = 'EXT')

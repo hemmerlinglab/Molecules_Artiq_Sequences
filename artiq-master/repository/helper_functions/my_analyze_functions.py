@@ -49,8 +49,6 @@ def my_analyze(self, do_reset_instruments = True):
     # switch off dds for safety
     dds_off(self)
 
-    #switch SDG off
-    self.awg.off(channel = 1)
 
     if do_reset_instruments:
         ####################################

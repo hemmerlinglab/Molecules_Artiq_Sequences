@@ -10,7 +10,7 @@ import numpy as np
 from my_build_functions   import my_build
 from my_prepare_functions import my_prepare
 from my_analyze_functions import my_analyze
-from my_run_functions     import my_run_slowing_Siglent
+from my_run_functions     import my_run_slowing_Siglent, my_run_slowing_DDS
 
 from base_dds_sequences   import dds_on, dds_off
 
@@ -52,6 +52,7 @@ class Slowing_Scan(EnvExperiment):
     def analyze(self):
 
         my_analyze(self)
+        
     
         return
 
@@ -66,15 +67,15 @@ class Slowing_Scan(EnvExperiment):
 
         if self.current_configuration == 0:
             # slowing laser on
-            #dds_on(self)
+            # dds_on(self)
             self.bk4053.on(channel = 1) # AOM pulsed on
-            self.awg.on(channel = 1) # AOM always off
+            self.awg.on(channel = 2) # AOM always on
 
         elif self.current_configuration == 1:
             # slowing laser off
-            #dds_off(self)
+            # dds_off(self)
             self.bk4053.off(channel = 1) # AOM always off
-            self.awg.off(channel = 1) # AOM always off
+            self.awg.off(channel = 2) # AOM always off
 
         else:
             print('Configuration not defined.')
@@ -87,7 +88,7 @@ class Slowing_Scan(EnvExperiment):
 
     def run(self):
 
-        #my_run_slowing_DDS(self)
+        # my_run_slowing_DDS(self)
         my_run_slowing_Siglent(self)
 
         return

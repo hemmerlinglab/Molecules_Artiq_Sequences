@@ -98,7 +98,7 @@ class AWG_Test(EnvExperiment):
         #print(self.awg.query(f'C{channel}:BTWV?'))  # Turn burst mode ON
 
 
-        Omega_b_start = 500.0
+        Omega_b_start = 20.0
         Omega_a_stop = 10.0
         
         self.spectrum_analyzer.set_freq([(Omega_a_stop - 2.0) * 1e6, (Omega_b_start + 2.0) * 1e6])
@@ -119,7 +119,7 @@ class AWG_Test(EnvExperiment):
                     )
         
         self.awg.on(channel = channel)
-        self.awg.send(f'C{channel}:BTWV STATE,ON')  # Turn burst mode ON
+        self.awg.send(f'C{channel}:BTWV STATE,OFF')  # Turn burst mode ON
         
         for k in range(2):
 

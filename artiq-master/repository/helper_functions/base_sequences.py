@@ -151,6 +151,9 @@ def base_slowing_pulse_Siglent(self):
             with sequential:
                 # send trigger to Siglent to switch on EOM ramp
                 self.ttl8.pulse(0.1*ms)
+            with sequential:
+                #send trigger to RF switch
+                self.ttl10.pulse(self.slowing_laser_duration*ms)
 
     return
 

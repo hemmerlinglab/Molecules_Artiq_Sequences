@@ -4,7 +4,7 @@ import numpy as np
 import time #for sleep
 import binascii
 import struct
-import matplotlib.pyplot as plt
+# import matplotlib.pyplot as plt
 import pickle
 
 class SDG_6052X:
@@ -265,7 +265,7 @@ class SDG_6052X:
 
 if __name__ == '__main__':
 
-    channel = 2
+    channel = 1
 
     SDG = SDG_6052X()   
 
@@ -275,21 +275,21 @@ if __name__ == '__main__':
     start_amp = 640e-3
     stop_amp = 640e-3
 
-    duration = 25e-3 #500e-6
+    duration = 2e-3 #500e-6
 
 
     SDG.set_arb(channel = channel)
     
-    SDG.upload_comp_arb_wave(
-            channel,
-            start_freq, 
-            stop_freq, 
-            start_amp,
-            duration
-            )
+    # SDG.upload_comp_arb_wave(
+    #         channel,
+    #         start_freq, 
+    #         stop_freq, 
+    #         start_amp,
+    #         duration
+    #         )
 
 
-    #SDG.upload_arb_wave(
+    # SDG.upload_arb_wave(
     #        channel,
     #        start_freq, 
     #        stop_freq, 
@@ -298,19 +298,19 @@ if __name__ == '__main__':
     #        duration
     #        )
     
-    SDG.start_awg(channel, 
-            trigger = 'MAN')
+    # SDG.start_awg(channel, 
+    #         trigger = 'MAN')
     
 
     SDG.on(channel = channel)
     
-    #SDG.set_sine_wave(channel = channel, frequency = 200, amplitude = 500e-3)
+    SDG.set_sine_wave(channel = channel, frequency = 10000, amplitude = 500e-3)
     
-    SDG.send(f'C{channel}:BTWV MTRIG')
+    # SDG.send(f'C{channel}:BTWV MTRIG')
 
     #time.sleep(1)
 
-    #SDG.off(channel = channel)
+    SDG.off(channel = channel)
 
     SDG.close()
 
