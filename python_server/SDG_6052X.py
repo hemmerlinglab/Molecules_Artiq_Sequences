@@ -6,104 +6,137 @@ import binascii
 import struct
 # import matplotlib.pyplot as plt
 import pickle
+import pyvisa
 
 class SDG_6052X:
     
-    def __init__(self):
-        IP = '192.168.42.87'
-        PORT = 5025
+    #def __init__(self, visa_address = "USB0::62700::4353::SDG6XFCQA00884::0::INSTR"):
+    def __init__(self, visa_address = "TCPIP::192.168.42.87::INSTR"):
         
-        s  = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        s.connect((IP, PORT))
-        
-        self.command_delay = 0.1
-        
-        self.socket = s
-        
+        self.command_delay = 0.15
+
+        self.rm = pyvisa.ResourceManager("@py")
+        self.inst = self.rm.open_resource(visa_address)
+
+        self.inst.timeout = 5000
+        self.inst.write_termination = '\n'
+        self.inst.read_termination = '\n'
+
+        print("Connected:", self.inst.query("*IDN?"))
+
+        self.reset_sdg_buffer()
+
         # set max amplitude of both channels
         self.set_max_amplitude(amplitude = 2*640e-3) # note that there is a bug in the machine: it actually stores Vpp not Vp
         
         with open("/home/molecules/software/Molecules_Artiq_Sequences/python_server/amplifier_spline.pkl", "rb") as f:
             self.compensated_amp = pickle.load(f)
         
+        #self.get_id()
+
         return
-    
-    def close(Self):
-        Self.socket.close()
-        time.sleep(.500)
-    
-    def recv(self):
-        self.msg = self.socket.recv(1024)
+
+    #######################################
+    # communication
+    #######################################
+
+    def close(self):
+        
+        #self.close_socket()
+
+        self.inst.close()
+        
+        return
+ 
+    # low-level, require open socket
+
+    def send(self, msg):
+        
+        self.inst.write(msg)
+        
+        time.sleep(self.command_delay)  
+
+        return
+ 
+    def query(self, msg, decode = True):
+        
+        if decode:
+            #self.msg = self.inst.query(msg).decode('utf-8').strip()
+            self.msg = self.inst.query(msg)
+        else:
+            self.msg = self.inst.query(msg)
+
         return self.msg
     
-    def send(self,msg):
-        send_msg = msg + '\n'
-        self.socket.send(send_msg.encode())
-        time.sleep(self.command_delay)
-    
-    def query(self, msg, decode = True):
+    def send_cmd(self, msg):
+        
         self.send(msg)
-        if decode:
-            return self.recv().decode('utf-8').strip()
-        else:
-            return self.recv()
 
+        return
+
+    ######################################
+
+    def get_id(self):
+
+        print(self.query('*IDN?'))
+
+        return
+
+    ######################################
+
+    def reset_sdg_buffer(self):
+        
+        self.send_cmd("*CLS")
+
+        return
+   
     ###########################################################
     # Device functions
     ###########################################################
     
-    def on(self, channel = 1):
-        self.send("C{0}:{1}".format(channel, "OUTP ON")) 
-
-    def off(self, channel = 1):
-        self.send("C{0}:{1}".format(channel, "OUTP OFF"))
-
-    def set_load(self, channel = 1, load = '50'):
-        self.send('C{0}:{1} {2},{3}'.format(channel,"OUTP","LOAD", load))
-
-    def set_BSWV(self, channel = 1, wavetype = "SINE",frequency = 200000, period = "PERI", amplitude = 500e-3):
-        self.send('C{0}:BSWV WVTP,{1},FRQ,{2},AMP,{4}'.format(channel,wavetype, frequency, period, amplitude))
-
-    def set_sine_wave(self, channel = 1, frequency = 200e3, amplitude = 500e-3):
-        self.send("C{0}:BSWV WVTP,SINE,FRQ,{1},AMP,{2}".format(channel, frequency, amplitude))
-
-    def set_burst(self, channel = 1, period = 1e-3):
-        self.send("C{0}:BTWV STATE,ON,PERI,{1}".format(channel,period))
-
-    def set_arb(self, channel = 1):
-        self.send("C{0}:BSWB WVTP,ARB")
-
-    def set_sweep(self, channel = 1, start = 250e3, duration = 1000e-3, stop = 0, sweepmode = 'LINE',trigger = 'INT', direction = 'DOWN'):
-
-        # amplitude needs to be constants at 640 mV
-        
-        amplitude = 640e-3
-        
-        self.send("C{0}:SWWV STATE,ON,CARR,WVTP,SINE,CARR,AMP,{4},TIME,{6},START,{1},STOP,{2},DIR,{7},SWMD,{3},TRSR,{5}".format(
-            channel, 
-            start, 
-            stop, 
-            sweepmode,
-            amplitude, 
-            trigger,
-            duration,
-            direction))
-
     def set_max_amplitude(self, amplitude = 1e-3):
         
         channel = 1
-        self.send("C{0}:BSWV MAX_OUTPUT_AMP,{1}".format(channel, amplitude))
+        self.send_cmd("C{0}:BSWV MAX_OUTPUT_AMP,{1}".format(channel, amplitude))
         channel = 2
-        self.send("C{0}:BSWV MAX_OUTPUT_AMP,{1}".format(channel, amplitude))
+        self.send_cmd("C{0}:BSWV MAX_OUTPUT_AMP,{1}".format(channel, amplitude))
         
         return
 
+    ###########################################################
+
+    def on(self, channel = 1):
+        self.send_cmd("C{0}:{1}".format(channel, "OUTP ON")) 
+
+    ###########################################################
+    
+    def off(self, channel = 1):
+        self.send_cmd("C{0}:{1}".format(channel, "OUTP OFF"))
+
+    ###########################################################
+    
+    def set_load(self, channel = 1, load = '50'):
+        self.send_cmd('C{0}:{1} {2},{3}'.format(channel,"OUTP","LOAD", load))
+
+    ###########################################################
+    
+    def set_BSWV(self, channel = 1, wavetype = "SINE",frequency = 200000, period = "PERI", amplitude = 500e-3):
+        self.send_cmd('C{0}:BSWV WVTP,{1},FRQ,{2},AMP,{4}'.format(channel,wavetype, frequency, period, amplitude))
+
+    def set_sine_wave(self, channel = 1, frequency = 200e3, amplitude = 500e-3):
+        self.send_cmd("C{0}:BSWV WVTP,SINE,FRQ,{1},AMP,{2}".format(channel, frequency, amplitude))
+
+    def set_burst(self, channel = 1, period = 1e-3):
+        self.send_cmd("C{0}:BTWV STATE,ON,PERI,{1}".format(channel,period))
+
+    def set_arb(self, channel = 1):
+        self.send_cmd("C{0}:BSWB WVTP,ARB")
 
     ###########################
     # AWG    
     ###########################
   
-    def send_binary_awg_data(self, data, channel, duration, wave_name):
+    def send_binary_awg_data(self, input_data, channel, duration, wave_name):
 
         ###################################################
         # convert data to binary and send to AWG
@@ -111,7 +144,9 @@ class SDG_6052X:
 
         # numpify and normalize data to 2**15
 
-        data   = 32767 * data/np.max(np.abs(data))
+        input_data = np.array(input_data)
+
+        data   = 32767 * input_data/np.max(np.abs(input_data))
         b_data = [self.int_to_two_byte_small_endian(int(num)) for num in data]
 
         final_byte_data = b''.join(b_data) + b'\n'
@@ -126,7 +161,8 @@ class SDG_6052X:
 
         cmd = bytes(cmd, 'utf-8') + final_byte_data
 
-        self.socket.send(cmd)
+        # send command manually
+        self.inst.write_raw(cmd)
         time.sleep(self.command_delay)
         
         return
@@ -248,14 +284,14 @@ class SDG_6052X:
         #    channel, 
         #    wave_number)
 
-        self.send(cmd)
+        self.send_cmd(cmd)
         
-        self.send(f'C{channel}:BTWV STATE,ON')  # Turn burst mode ON
-        self.send(f'C{channel}:BTWV GATE_NCYC,NCYC')  # N-Cycle mode (not Gated)
-        self.send(f'C{channel}:BTWV TIME,1')  # Number of cycles = 1
-        self.send(f'C{channel}:BTWV TRSR,{trigger}')  # Set trigger source to Manual/Software
-        self.send(f'C{channel}:BTWV TRMD,RISE')  # Set trigger source to Manual/Software
-        self.send(f'C{channel}:BTWV DLAY,0')  # Set trigger source to Manual/Software
+        self.send_cmd(f'C{channel}:BTWV STATE,ON')  # Turn burst mode ON
+        self.send_cmd(f'C{channel}:BTWV GATE_NCYC,NCYC')  # N-Cycle mode (not Gated)
+        self.send_cmd(f'C{channel}:BTWV TIME,1')  # Number of cycles = 1
+        self.send_cmd(f'C{channel}:BTWV TRSR,{trigger}')  # Set trigger source to Manual/Software
+        self.send_cmd(f'C{channel}:BTWV TRMD,RISE')  # Set trigger source to Manual/Software
+        self.send_cmd(f'C{channel}:BTWV DLAY,0')  # Set trigger source to Manual/Software
 
         return
 

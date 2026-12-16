@@ -131,7 +131,7 @@ def prepare_bk4053(self):
 
     self.bk4053.off(channel = channel)
     
-    self.bk4053.set_dc_output(channel = channel, voltage = .500, load = '50')
+    self.bk4053.set_dc_output(channel = channel, voltage = .900, load = '50')
    
     return
 
@@ -174,6 +174,11 @@ def program_siglent_ramp(self,
         ):
     
     max_amp = 640e-3
+
+    # truncate to kHz - for reasons beyond our capabilities of understanding the intricacies of nature and delicate instruments
+    start_freq = 1e-3 * int(1e3 * start_freq)
+    stop_freq = 1e-3 * int(1e3 * stop_freq)
+
 
     self.awg.set_arb(channel = channel)
 
@@ -247,6 +252,14 @@ def close_instruments(self):
 
         if instr == 'scope_transfer_cavity':
             self.scope_transfer_cavity.close()
+
+        if instr == 'siglent_awg':
+            self.awg.close()
+
+        if instr == 'BK4053':
+            self.bk4053.close()
+
+
 
     #Remove 5V from input(switch back to scope)
     # self.ttl13.off()
