@@ -78,11 +78,11 @@ def prepare_datasets(self):
     self.smp_data_sets = {
             'ch0' : 'absorption',           # in-cell
             'ch1' : 'fire_check',           # yag photodiode check
-            'ch2' : 'pmt',                  # pmt
+            'ch2' : 'pmt_MOT',              # pmt MOT
+            'ch6' : 'pmt_IM',               # pmt MOT
             'ch3' : 'hodor_pickup',         # Hodor blue pickup
             'ch4' : 'davos_pickup',         # Davos blue pickup
             'ch5' : 'int_chamber_pickup',   # photodiode of intermittent chamber
-            'ch6' : 'int_chamber_pmt',      # pmt of intermittent chamber
             'ch7' : 'sat_spec'              # Saturation spectroscopy
             }
 
@@ -131,7 +131,8 @@ def prepare_datasets(self):
 
     # spectrum datasets for display 
     my_set_dataset(self, 'in_cell_spectrum',     ([0] * self.setpoint_count))
-    my_set_dataset(self, 'pmt_spectrum',         ([0] * self.setpoint_count))
+    my_set_dataset(self, 'pmt_MOT_spectrum',     ([0] * self.setpoint_count))
+    my_set_dataset(self, 'pmt_IM_spectrum',     ([0] * self.setpoint_count))
     my_set_dataset(self, 'sat_spectrum',         ([0] * self.setpoint_count))
     my_set_dataset(self, 'yag_spectrum',         ([0] * self.setpoint_count))
 

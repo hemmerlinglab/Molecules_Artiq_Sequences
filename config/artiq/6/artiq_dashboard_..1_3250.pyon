@@ -1,0 +1,3746 @@
+{
+    "AppletsCCBDock": {
+        "applets": [("group", "PMT Traces", "", true, [("applet", 15, false, "pmt_cfg_avg (copernicus, MOT)", {
+            "command": "$python my_applets/pmt_double_plot.py ch2_cfg0_avg ch2_cfg1_avg --x times",
+            "ty": "command"
+        }, b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x11k\x00\x00\x01\x94\x00\x00\x13\xfd\x00\x00\x02\xb6\x00\x00\x11k\x00\x00\x01\x94\x00\x00\x13\xfd\x00\x00\x02\xb6\x00\x00\x00\x02\x00\x00\x00\x00\x07\x80\x00\x00\x11k\x00\x00\x01\x94\x00\x00\x13\xfd\x00\x00\x02\xb6'), ("applet", 5, false, "pmt_cfg_avg (galileo, IM)", {
+            "command": "$python my_applets/pmt_double_plot.py ch6_cfg0_avg ch6_cfg1_avg --x times",
+            "ty": "command"
+        }, b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x10\x1c\x00\x00\x02\xc0\x00\x00\x11B\x00\x00\x03n\x00\x00\x10\x1c\x00\x00\x02\xc0\x00\x00\x11B\x00\x00\x03n\x00\x00\x00\x02\x00\x00\x00\x00\x07\x80\x00\x00\x10\x1c\x00\x00\x02\xc0\x00\x00\x11B\x00\x00\x03n'), ("applet", 2, true, "pmt (copernicus, MOT)", {
+            "command": "$python my_applets/incell_plot.py ch2 --x times",
+            "ty": "command"
+        }, null), ("applet", 7, true, "pmt_avg (copernicus, MOT)", {
+            "command": "$python my_applets/incell_plot.py ch2_cfg0_avg --x times",
+            "ty": "command"
+        }, null), ("applet", 17, true, "pmt (galileo, IM)", {
+            "command": "$python my_applets/incell_plot.py ch6 --x times",
+            "ty": "command"
+        }, null), ("applet", 16, true, "pmt_avg (galileo, IM)", {
+            "command": "$python my_applets/incell_plot.py ch6_cfg0_avg --x times",
+            "ty": "command"
+        }, null)]), ("group", "Spectra", "", true, [("applet", 8, true, "yag_spectrum", {
+            "command": "$python my_applets/plot_spectrum.py yag_spectrum --x freqs",
+            "ty": "command"
+        }, null), ("applet", 9, false, "in_cell_spectrum", {
+            "command": "$python my_applets/plot_spectrum.py  in_cell_spectrum --x freqs",
+            "ty": "command"
+        }, b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x14\x02\x00\x00\x00 \x00\x00\x16o\x00\x00\x01\x8a\x00\x00\x14\x02\x00\x00\x00 \x00\x00\x16o\x00\x00\x01\x8a\x00\x00\x00\x02\x00\x00\x00\x00\x07\x80\x00\x00\x14\x02\x00\x00\x00 \x00\x00\x16o\x00\x00\x01\x8a'), ("applet", 14, false, "rb_spectrum2", {
+            "command": "$python my_applets/plot_rb_sas.py sat_spectrum --x freqs",
+            "ty": "command"
+        }, b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x14\x11\x00\x00\x02\xb5\x00\x00\x16h\x00\x00\x04$\x00\x00\x14\x11\x00\x00\x02\xb5\x00\x00\x16h\x00\x00\x04$\x00\x00\x00\x02\x00\x00\x00\x00\x07\x80\x00\x00\x14\x11\x00\x00\x02\xb5\x00\x00\x16h\x00\x00\x04$'), ("applet", 18, true, "pmt_spectrum (galileo, IM)", {
+            "command": "$python my_applets/plot_spectrum.py pmt_IM_spectrum --x freqs",
+            "ty": "command"
+        }, null), ("applet", 11, true, "pmt_spectrum (copernicus, MOT)", {
+            "command": "$python my_applets/plot_spectrum.py pmt_MOT_spectrum --x freqs",
+            "ty": "command"
+        }, null)]), ("group", "Other", "", false, [("applet", 0, false, "absorption", {
+            "command": "$python my_applets/incell_plot.py ch0 --x times",
+            "ty": "command"
+        }, b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x0f\x12\x00\x00\x00\x18\x00\x00\x10y\x00\x00\x00\xc1\x00\x00\x0f\x12\x00\x00\x00\x18\x00\x00\x10y\x00\x00\x00\xc1\x00\x00\x00\x02\x00\x00\x00\x00\x07\x80\x00\x00\x0f\x12\x00\x00\x00\x18\x00\x00\x10y\x00\x00\x00\xc1'), ("applet", 4, true, "yag", {
+            "command": "$python my_applets/incell_plot.py ch1 --x times",
+            "ty": "command"
+        }, null), ("applet", 1, false, "lasers", {
+            "command": "$python my_applets/diff_plot.py set_points act_freqs offset",
+            "ty": "command"
+        }, b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\t.\x00\x00\x01B\x00\x00\x0b\x9d\x00\x00\x03\xfe\x00\x00\t.\x00\x00\x01B\x00\x00\x0b\x9d\x00\x00\x03\xfe\x00\x00\x00\x00\x00\x00\x00\x00\x07\x80\x00\x00\t.\x00\x00\x01B\x00\x00\x0b\x9d\x00\x00\x03\xfe'), ("applet", 3, false, "freqs", {
+            "command": "$python my_applets/show_freq.py set_points act_freqs offset1 offset2 lnum",
+            "ty": "command"
+        }, b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x08v\x00\x00\x01E\x00\x00\n\xd7\x00\x00\x01\x99\x00\x00\x08v\x00\x00\x01E\x00\x00\n\xd7\x00\x00\x01\x99\x00\x00\x00\x00\x00\x00\x00\x00\x07\x80\x00\x00\x08v\x00\x00\x01E\x00\x00\n\xd7\x00\x00\x01\x99'), ("applet", 6, false, "abs_avg", {
+            "command": "$python my_applets/incell_plot.py ch0_avg --x times",
+            "ty": "command"
+        }, b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x11S\x00\x00\x00\x1e\x00\x00\x13\xe3\x00\x00\x01\x8f\x00\x00\x11S\x00\x00\x00\x1e\x00\x00\x13\xe3\x00\x00\x01\x8f\x00\x00\x00\x02\x00\x00\x00\x00\x07\x80\x00\x00\x11S\x00\x00\x00\x1e\x00\x00\x13\xe3\x00\x00\x01\x8f'), ("applet", 10, true, "blue_check", {
+            "command": "$python my_applets/incell_plot.py ch4 --x times",
+            "ty": "command"
+        }, null), ("applet", 12, false, "ch7", {
+            "command": "$python my_applets/incell_plot.py ch7 --x times",
+            "ty": "command"
+        }, b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x11`\x00\x00\x02\xc2\x00\x00\x13\xfe\x00\x00\x047\x00\x00\x11`\x00\x00\x02\xc2\x00\x00\x13\xfe\x00\x00\x047\x00\x00\x00\x02\x00\x00\x00\x00\x07\x80\x00\x00\x11`\x00\x00\x02\xc2\x00\x00\x13\xfe\x00\x00\x047'), ("applet", 13, true, "ch5", {
+            "command": "$python my_applets/incell_plot.py ch5 --x times",
+            "ty": "command"
+        }, null)])],
+        "ccbp_global": "create"
+    },
+    "DatasetsDock": b'\x00\x00\x00\xff\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02^\x00\x00\x00\x03\x01\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00d\xff\xff\xff\xff\x00\x00\x00\x81\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x9e\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00d\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x01\\\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x03\xe8\x00\x00\x00\x00d',
+    "ExperimentManager": {
+        "arguments": {
+            "repo:Modular/Calibrate_Wavemeter": OrderedDict([("scope_count", {
+                "desc": {
+                    "default": 400,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "reads per shot"
+                },
+                "group": null,
+                "state": 400,
+                "tooltip": null
+            }), ("time_step_size", {
+                "desc": {
+                    "default": 100,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "us"
+                },
+                "group": null,
+                "state": 100,
+                "tooltip": null
+            }), ("slice_min", {
+                "desc": {
+                    "default": 6.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 6.0,
+                "tooltip": null
+            }), ("slice_max", {
+                "desc": {
+                    "default": 7.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 7.0,
+                "tooltip": null
+            }), ("pmt_slice_min", {
+                "desc": {
+                    "default": 5.5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 5.5,
+                "tooltip": null
+            }), ("pmt_slice_max", {
+                "desc": {
+                    "default": 7.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 7.0,
+                "tooltip": null
+            }), ("relock_wait_time", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 100.0,
+                "tooltip": null
+            }), ("lock_wait_time", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 100.0,
+                "tooltip": null
+            }), ("relock_laser_steps", {
+                "desc": {
+                    "default": 3000,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 3000,
+                "tooltip": null
+            }), ("plate_voltage", {
+                "desc": {
+                    "default": 0,
+                    "max": 30000.0,
+                    "min": 0,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "int",
+                    "unit": "V"
+                },
+                "group": null,
+                "state": 0,
+                "tooltip": null
+            }), ("yag_fire_time", {
+                "desc": {
+                    "default": 30,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 30,
+                "tooltip": null
+            }), ("sampler_delay_time", {
+                "desc": {
+                    "default": 25,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 25,
+                "tooltip": null
+            }), ("repetition_time", {
+                "desc": {
+                    "default": 0.5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "s"
+                },
+                "group": null,
+                "state": 0.5,
+                "tooltip": null
+            }), ("yag_power", {
+                "desc": {
+                    "default": 13.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 13.0,
+                "tooltip": null
+            }), ("he_flow", {
+                "desc": {
+                    "default": 0.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "sccm"
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            }), ("he_flow_wait", {
+                "desc": {
+                    "default": 2.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "s"
+                },
+                "group": null,
+                "state": 2.0,
+                "tooltip": null
+            }), ("yag_on", {
+                "desc": {
+                    "default": true,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": true,
+                "tooltip": null
+            }), ("yag_check", {
+                "desc": {
+                    "default": true,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": true,
+                "tooltip": null
+            }), ("blue_check", {
+                "desc": {
+                    "default": true,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": true,
+                "tooltip": null
+            }), ("uniblitz_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("wavemeter_lock_check", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("randomize_scan", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("slowing_laser_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("slowing_laser_start_time", {
+                "desc": {
+                    "default": 1.0,
+                    "max": null,
+                    "min": 0.001,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 1.0,
+                "tooltip": null
+            }), ("slowing_laser_duration", {
+                "desc": {
+                    "default": 1.0,
+                    "max": null,
+                    "min": 0.001,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 1.0,
+                "tooltip": null
+            }), ("dds_attenuation", {
+                "desc": {
+                    "default": 10.0,
+                    "max": 31.5,
+                    "min": 0.0,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "dB"
+                },
+                "group": null,
+                "state": 10.0,
+                "tooltip": null
+            }), ("dds_amplitude_dBm", {
+                "desc": {
+                    "default": -100.0,
+                    "max": 11.0,
+                    "min": -100.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": -100.0,
+                "tooltip": null
+            }), ("slowing_vel_high", {
+                "desc": {
+                    "default": 100.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "m/s"
+                },
+                "group": null,
+                "state": 100.0,
+                "tooltip": null
+            }), ("slowing_vel_low", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "m/s"
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            }), ("velocity", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "MHz"
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            }), ("offset_laser_Davos", {
+                "desc": {
+                    "default": 375.76315,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": null,
+                "state": 375.76315,
+                "tooltip": null
+            }), ("offset_laser_Hodor", {
+                "desc": {
+                    "default": 375.76329,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": null,
+                "state": 375.76329,
+                "tooltip": null
+            }), ("offset_laser_Daenerys", {
+                "desc": {
+                    "default": 286.86,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": null,
+                "state": 286.86,
+                "tooltip": null
+            }), ("scanning_laser", {
+                "desc": {
+                    "choices": ["Davos", "Hodor", "Daenerys"],
+                    "default": "Hodor",
+                    "ty": "EnumerationValue"
+                },
+                "group": null,
+                "state": "Hodor",
+                "tooltip": null
+            }), ("min_scan_value", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.001,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 100.0,
+                "tooltip": null
+            }), ("max_scan_value", {
+                "desc": {
+                    "default": 200.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.001,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 200.0,
+                "tooltip": null
+            }), ("scanning_parameter", {
+                "desc": {
+                    "choices": ["microwave_power", "microwave_frequency", "offset_laser_Daenerys", "he_flow", "repetition_time", "offset_laser_Hodor", "offset_laser_Davos", "cavity_ramp", "dds_frequency", "velocity"],
+                    "default": "microwave_power",
+                    "ty": "EnumerationValue"
+                },
+                "group": null,
+                "state": "microwave_power",
+                "tooltip": null
+            }), ("setpoint_count", {
+                "desc": {
+                    "default": 3,
+                    "max": null,
+                    "min": 1,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "steps to scan"
+                },
+                "group": null,
+                "state": 3,
+                "tooltip": null
+            }), ("no_of_averages", {
+                "desc": {
+                    "default": 1,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "averages"
+                },
+                "group": null,
+                "state": 1,
+                "tooltip": null
+            })]),
+            "repo:Modular/General_MW_Scan": OrderedDict([("scope_count", {
+                "desc": {
+                    "default": 400,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "reads per shot"
+                },
+                "group": "Sequence settings",
+                "state": 400,
+                "tooltip": null
+            }), ("time_step_size", {
+                "desc": {
+                    "default": 100,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "us"
+                },
+                "group": "Sequence settings",
+                "state": 100,
+                "tooltip": null
+            }), ("slice_min", {
+                "desc": {
+                    "default": 6.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 6.0,
+                "tooltip": null
+            }), ("slice_max", {
+                "desc": {
+                    "default": 7.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 7.0,
+                "tooltip": null
+            }), ("pmt_slice_min", {
+                "desc": {
+                    "default": 5.5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 5.5,
+                "tooltip": null
+            }), ("pmt_slice_max", {
+                "desc": {
+                    "default": 7.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 7.0,
+                "tooltip": null
+            }), ("relock_wait_time", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 100.0,
+                "tooltip": null
+            }), ("lock_wait_time", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 100.0,
+                "tooltip": null
+            }), ("relock_laser_steps", {
+                "desc": {
+                    "default": 3000,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": "Sequence settings",
+                "state": 3000,
+                "tooltip": null
+            }), ("plate_voltage", {
+                "desc": {
+                    "default": 0,
+                    "max": 30000.0,
+                    "min": 0,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "int",
+                    "unit": "V"
+                },
+                "group": "Misc",
+                "state": 0,
+                "tooltip": null
+            }), ("yag_fire_time", {
+                "desc": {
+                    "default": 30,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Yag and Helium flow",
+                "state": 30,
+                "tooltip": null
+            }), ("sampler_delay_time", {
+                "desc": {
+                    "default": 25,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Yag and Helium flow",
+                "state": 25,
+                "tooltip": null
+            }), ("repetition_time", {
+                "desc": {
+                    "default": 0.5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "s"
+                },
+                "group": "Yag and Helium flow",
+                "state": 0.5,
+                "tooltip": null
+            }), ("yag_power", {
+                "desc": {
+                    "default": 13.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": "Yag and Helium flow",
+                "state": 13.0,
+                "tooltip": null
+            }), ("he_flow", {
+                "desc": {
+                    "default": 0.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "sccm"
+                },
+                "group": "Yag and Helium flow",
+                "state": 0.0,
+                "tooltip": null
+            }), ("he_flow_wait", {
+                "desc": {
+                    "default": 2.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "s"
+                },
+                "group": "Yag and Helium flow",
+                "state": 2.0,
+                "tooltip": null
+            }), ("yag_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": false,
+                "tooltip": null
+            }), ("yag_check", {
+                "desc": {
+                    "default": true,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": true,
+                "tooltip": null
+            }), ("blue_check", {
+                "desc": {
+                    "default": true,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": true,
+                "tooltip": null
+            }), ("uniblitz_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": false,
+                "tooltip": null
+            }), ("wavemeter_lock_check", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": false,
+                "tooltip": null
+            }), ("randomize_scan", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": false,
+                "tooltip": null
+            }), ("slowing_laser_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": "Slowing laser",
+                "state": false,
+                "tooltip": null
+            }), ("slowing_laser_start_time", {
+                "desc": {
+                    "default": 1.0,
+                    "max": null,
+                    "min": 0.001,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Slowing laser",
+                "state": 1.0,
+                "tooltip": null
+            }), ("slowing_laser_duration", {
+                "desc": {
+                    "default": 1.0,
+                    "max": null,
+                    "min": 0.001,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Slowing laser",
+                "state": 1.0,
+                "tooltip": null
+            }), ("dds_attenuation", {
+                "desc": {
+                    "default": 10.0,
+                    "max": 31.5,
+                    "min": 0.0,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "dB"
+                },
+                "group": "Slowing laser",
+                "state": 10.0,
+                "tooltip": null
+            }), ("dds_amplitude_dBm", {
+                "desc": {
+                    "default": -100.0,
+                    "max": 11.0,
+                    "min": -100.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": "Slowing laser",
+                "state": -100.0,
+                "tooltip": null
+            }), ("slowing_vel_high", {
+                "desc": {
+                    "default": 100.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "m/s"
+                },
+                "group": "Slowing laser",
+                "state": 100.0,
+                "tooltip": null
+            }), ("slowing_vel_low", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "m/s"
+                },
+                "group": "Slowing laser",
+                "state": 0.0,
+                "tooltip": null
+            }), ("velocity", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "m/s"
+                },
+                "group": "Slowing laser",
+                "state": 0.0,
+                "tooltip": null
+            }), ("offset_laser_Davos", {
+                "desc": {
+                    "default": 375.76315,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": "Laser offsets",
+                "state": 375.76315,
+                "tooltip": null
+            }), ("offset_laser_Hodor", {
+                "desc": {
+                    "default": 375.76329,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": "Laser offsets",
+                "state": 375.76329,
+                "tooltip": null
+            }), ("offset_laser_Daenerys", {
+                "desc": {
+                    "default": 286.86,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": "Laser offsets",
+                "state": 286.86,
+                "tooltip": null
+            }), ("scanning_laser", {
+                "desc": {
+                    "choices": ["Davos", "Hodor", "Daenerys"],
+                    "default": "Hodor",
+                    "ty": "EnumerationValue"
+                },
+                "group": "Scanning parameters",
+                "state": "Hodor",
+                "tooltip": null
+            }), ("min_scan_value", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.001,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": "Scanning parameters",
+                "state": 100.0,
+                "tooltip": null
+            }), ("max_scan_value", {
+                "desc": {
+                    "default": 200.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.001,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": "Scanning parameters",
+                "state": 200.0,
+                "tooltip": null
+            }), ("scanning_parameter", {
+                "desc": {
+                    "choices": ["microwave_power", "microwave_frequency", "offset_laser_Daenerys", "he_flow", "repetition_time", "offset_laser_Hodor", "offset_laser_Davos", "cavity_ramp", "dds_frequency", "velocity", "slowing_laser_duration", "slowing_laser_start_time"],
+                    "default": "microwave_power",
+                    "ty": "EnumerationValue"
+                },
+                "group": "Scanning parameters",
+                "state": "microwave_power",
+                "tooltip": null
+            }), ("setpoint_count", {
+                "desc": {
+                    "default": 3,
+                    "max": null,
+                    "min": 1,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "steps to scan"
+                },
+                "group": "Scanning parameters",
+                "state": 3,
+                "tooltip": null
+            }), ("no_of_averages", {
+                "desc": {
+                    "default": 1,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "averages"
+                },
+                "group": "Scanning parameters",
+                "state": 1,
+                "tooltip": null
+            })]),
+            "repo:Modular/General_Scan": OrderedDict([("scope_count", {
+                "desc": {
+                    "default": 400,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "reads per shot"
+                },
+                "group": "Sequence settings",
+                "state": 400,
+                "tooltip": null
+            }), ("time_step_size", {
+                "desc": {
+                    "default": 100,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "us"
+                },
+                "group": "Sequence settings",
+                "state": 100,
+                "tooltip": null
+            }), ("incell_ch0_int_min", {
+                "desc": {
+                    "default": 6.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 6.0,
+                "tooltip": null
+            }), ("incell_ch0_int_max", {
+                "desc": {
+                    "default": 7.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 7.0,
+                "tooltip": null
+            }), ("pmt_ch2_int_min", {
+                "desc": {
+                    "default": 5.5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 5.5,
+                "tooltip": null
+            }), ("pmt_ch2_int_max", {
+                "desc": {
+                    "default": 7.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 7.0,
+                "tooltip": null
+            }), ("pmt_ch6_int_min", {
+                "desc": {
+                    "default": 5.5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 5.5,
+                "tooltip": null
+            }), ("pmt_ch6_int_max", {
+                "desc": {
+                    "default": 7.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 7.0,
+                "tooltip": null
+            }), ("relock_wait_time", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 100.0,
+                "tooltip": null
+            }), ("lock_wait_time", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 100.0,
+                "tooltip": null
+            }), ("relock_laser_steps", {
+                "desc": {
+                    "default": 3000,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": "Sequence settings",
+                "state": 3000,
+                "tooltip": null
+            }), ("plate_voltage", {
+                "desc": {
+                    "default": 0,
+                    "max": 30000.0,
+                    "min": 0,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "int",
+                    "unit": "V"
+                },
+                "group": "Misc",
+                "state": 0,
+                "tooltip": null
+            }), ("yag_fire_time", {
+                "desc": {
+                    "default": 30,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Yag and Helium flow",
+                "state": 30,
+                "tooltip": null
+            }), ("sampler_delay_time", {
+                "desc": {
+                    "default": 25,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Yag and Helium flow",
+                "state": 25,
+                "tooltip": null
+            }), ("repetition_time", {
+                "desc": {
+                    "default": 0.5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "s"
+                },
+                "group": "Yag and Helium flow",
+                "state": 0.5,
+                "tooltip": null
+            }), ("yag_power", {
+                "desc": {
+                    "default": 13.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": "Yag and Helium flow",
+                "state": 13.0,
+                "tooltip": null
+            }), ("he_flow", {
+                "desc": {
+                    "default": 0.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "sccm"
+                },
+                "group": "Yag and Helium flow",
+                "state": 0.0,
+                "tooltip": null
+            }), ("he_flow_wait", {
+                "desc": {
+                    "default": 2.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "s"
+                },
+                "group": "Yag and Helium flow",
+                "state": 2.0,
+                "tooltip": null
+            }), ("yag_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": false,
+                "tooltip": null
+            }), ("yag_check", {
+                "desc": {
+                    "default": true,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": false,
+                "tooltip": null
+            }), ("blue_check", {
+                "desc": {
+                    "default": true,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": false,
+                "tooltip": null
+            }), ("uniblitz_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": false,
+                "tooltip": null
+            }), ("wavemeter_lock_check", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": false,
+                "tooltip": null
+            }), ("randomize_scan", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": false,
+                "tooltip": null
+            }), ("slowing_laser_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": "Slowing laser",
+                "state": false,
+                "tooltip": null
+            }), ("slowing_laser_start_time", {
+                "desc": {
+                    "default": 1.0,
+                    "max": null,
+                    "min": 0.001,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Slowing laser",
+                "state": 1.0,
+                "tooltip": null
+            }), ("slowing_laser_duration", {
+                "desc": {
+                    "default": 1.0,
+                    "max": null,
+                    "min": 0.001,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Slowing laser",
+                "state": 1.0,
+                "tooltip": null
+            }), ("dds_attenuation", {
+                "desc": {
+                    "default": 10.0,
+                    "max": 31.5,
+                    "min": 0.0,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "dB"
+                },
+                "group": "Slowing laser",
+                "state": 10.0,
+                "tooltip": null
+            }), ("dds_amplitude_dBm", {
+                "desc": {
+                    "default": -100.0,
+                    "max": 11.0,
+                    "min": -100.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": "Slowing laser",
+                "state": -100.0,
+                "tooltip": null
+            }), ("slowing_vel_high", {
+                "desc": {
+                    "default": 100.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "m/s"
+                },
+                "group": "Slowing laser",
+                "state": 100.0,
+                "tooltip": null
+            }), ("slowing_vel_low", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "m/s"
+                },
+                "group": "Slowing laser",
+                "state": 0.0,
+                "tooltip": null
+            }), ("velocity", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "m/s"
+                },
+                "group": "Slowing laser",
+                "state": 0.0,
+                "tooltip": null
+            }), ("bk4053_dc_voltage_level", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 1.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "V"
+                },
+                "group": "Slowing laser",
+                "state": 0.0,
+                "tooltip": null
+            }), ("offset_laser_Davos", {
+                "desc": {
+                    "default": 371.778571,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": "Laser offsets",
+                "state": 371.778571,
+                "tooltip": null
+            }), ("offset_laser_Hodor", {
+                "desc": {
+                    "default": 393.654034,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": "Laser offsets",
+                "state": 393.654034,
+                "tooltip": null
+            }), ("offset_laser_Daenerys", {
+                "desc": {
+                    "default": 286.86,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": "Laser offsets",
+                "state": 286.86,
+                "tooltip": null
+            }), ("min_scan_value", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.001,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": "Scanning parameters",
+                "state": 100.0,
+                "tooltip": null
+            }), ("max_scan_value", {
+                "desc": {
+                    "default": 200.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.001,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": "Scanning parameters",
+                "state": 200.0,
+                "tooltip": null
+            }), ("scanning_parameter", {
+                "desc": {
+                    "choices": ["microwave_power", "microwave_frequency", "offset_laser_Daenerys", "he_flow", "repetition_time", "offset_laser_Hodor", "offset_laser_Davos", "cavity_ramp", "dds_frequency", "velocity", "slowing_laser_duration", "slowing_laser_start_time", "bk4053_dc_voltage_level"],
+                    "default": "microwave_power",
+                    "ty": "EnumerationValue"
+                },
+                "group": "Scanning parameters",
+                "state": "offset_laser_Hodor",
+                "tooltip": null
+            }), ("setpoint_count", {
+                "desc": {
+                    "default": 3,
+                    "max": null,
+                    "min": 1,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "steps to scan"
+                },
+                "group": "Scanning parameters",
+                "state": 3,
+                "tooltip": null
+            }), ("no_of_averages", {
+                "desc": {
+                    "default": 1,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "averages"
+                },
+                "group": "Scanning parameters",
+                "state": 2,
+                "tooltip": null
+            })]),
+            "repo:Modular/Rubidium_SAS_Spectroscopy": OrderedDict([("scope_count", {
+                "desc": {
+                    "default": 400,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "reads per shot"
+                },
+                "group": null,
+                "state": 400,
+                "tooltip": null
+            }), ("time_step_size", {
+                "desc": {
+                    "default": 100,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "us"
+                },
+                "group": null,
+                "state": 100,
+                "tooltip": null
+            }), ("slice_min", {
+                "desc": {
+                    "default": 6.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 6.0,
+                "tooltip": null
+            }), ("slice_max", {
+                "desc": {
+                    "default": 7.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 7.0,
+                "tooltip": null
+            }), ("pmt_slice_min", {
+                "desc": {
+                    "default": 5.5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 5.5,
+                "tooltip": null
+            }), ("pmt_slice_max", {
+                "desc": {
+                    "default": 7.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 7.0,
+                "tooltip": null
+            }), ("relock_wait_time", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 100.0,
+                "tooltip": null
+            }), ("lock_wait_time", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 100.0,
+                "tooltip": null
+            }), ("relock_laser_steps", {
+                "desc": {
+                    "default": 3000,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 3000,
+                "tooltip": null
+            }), ("plate_voltage", {
+                "desc": {
+                    "default": 0,
+                    "max": 30000.0,
+                    "min": 0,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "int",
+                    "unit": "V"
+                },
+                "group": null,
+                "state": 0,
+                "tooltip": null
+            }), ("yag_fire_time", {
+                "desc": {
+                    "default": 30,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 30,
+                "tooltip": null
+            }), ("sampler_delay_time", {
+                "desc": {
+                    "default": 25,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 25,
+                "tooltip": null
+            }), ("repetition_time", {
+                "desc": {
+                    "default": 0.5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "s"
+                },
+                "group": null,
+                "state": 0.5,
+                "tooltip": null
+            }), ("yag_power", {
+                "desc": {
+                    "default": 13.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 13.0,
+                "tooltip": null
+            }), ("he_flow", {
+                "desc": {
+                    "default": 0.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "sccm"
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            }), ("he_flow_wait", {
+                "desc": {
+                    "default": 2.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "s"
+                },
+                "group": null,
+                "state": 2.0,
+                "tooltip": null
+            }), ("yag_on", {
+                "desc": {
+                    "default": true,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("yag_check", {
+                "desc": {
+                    "default": true,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("blue_check", {
+                "desc": {
+                    "default": true,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("uniblitz_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("wavemeter_lock_check", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("randomize_scan", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("slowing_laser_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("slowing_laser_start_time", {
+                "desc": {
+                    "default": 1.0,
+                    "max": null,
+                    "min": 0.001,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 1.0,
+                "tooltip": null
+            }), ("slowing_laser_duration", {
+                "desc": {
+                    "default": 1.0,
+                    "max": null,
+                    "min": 0.001,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 1.0,
+                "tooltip": null
+            }), ("dds_attenuation", {
+                "desc": {
+                    "default": 10.0,
+                    "max": 31.5,
+                    "min": 0.0,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "dB"
+                },
+                "group": null,
+                "state": 10.0,
+                "tooltip": null
+            }), ("dds_amplitude_dBm", {
+                "desc": {
+                    "default": -100.0,
+                    "max": 11.0,
+                    "min": -100.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": -100.0,
+                "tooltip": null
+            }), ("slowing_vel_high", {
+                "desc": {
+                    "default": 100.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "m/s"
+                },
+                "group": null,
+                "state": 100.0,
+                "tooltip": null
+            }), ("slowing_vel_low", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "m/s"
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            }), ("velocity", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "MHz"
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            }), ("offset_laser_Davos", {
+                "desc": {
+                    "default": 375.76315,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": null,
+                "state": 375.76315,
+                "tooltip": null
+            }), ("offset_laser_Hodor", {
+                "desc": {
+                    "default": 375.76329,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": null,
+                "state": 375.76329,
+                "tooltip": null
+            }), ("offset_laser_Daenerys", {
+                "desc": {
+                    "default": 286.86,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": null,
+                "state": 286.86,
+                "tooltip": null
+            }), ("scanning_laser", {
+                "desc": {
+                    "choices": ["Davos", "Hodor", "Daenerys"],
+                    "default": "Hodor",
+                    "ty": "EnumerationValue"
+                },
+                "group": null,
+                "state": "Hodor",
+                "tooltip": null
+            }), ("min_scan_value", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.001,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 100.0,
+                "tooltip": null
+            }), ("max_scan_value", {
+                "desc": {
+                    "default": 200.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.001,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 200.0,
+                "tooltip": null
+            }), ("scanning_parameter", {
+                "desc": {
+                    "choices": ["microwave_power", "microwave_frequency", "offset_laser_Daenerys", "he_flow", "repetition_time", "offset_laser_Hodor", "offset_laser_Davos", "cavity_ramp", "dds_frequency", "velocity"],
+                    "default": "microwave_power",
+                    "ty": "EnumerationValue"
+                },
+                "group": null,
+                "state": "microwave_power",
+                "tooltip": null
+            }), ("setpoint_count", {
+                "desc": {
+                    "default": 3,
+                    "max": null,
+                    "min": 1,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "steps to scan"
+                },
+                "group": null,
+                "state": 3,
+                "tooltip": null
+            }), ("no_of_averages", {
+                "desc": {
+                    "default": 1,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "averages"
+                },
+                "group": null,
+                "state": 1,
+                "tooltip": null
+            })]),
+            "repo:Modular/SAS_General_Spectroscopy": OrderedDict([("scope_count", {
+                "desc": {
+                    "default": 400,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "reads per shot"
+                },
+                "group": null,
+                "state": 400,
+                "tooltip": null
+            }), ("time_step_size", {
+                "desc": {
+                    "default": 100,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "us"
+                },
+                "group": null,
+                "state": 100,
+                "tooltip": null
+            }), ("slice_min", {
+                "desc": {
+                    "default": 6.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 6.0,
+                "tooltip": null
+            }), ("slice_max", {
+                "desc": {
+                    "default": 7.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 7.0,
+                "tooltip": null
+            }), ("pmt_slice_min", {
+                "desc": {
+                    "default": 5.5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 5.5,
+                "tooltip": null
+            }), ("pmt_slice_max", {
+                "desc": {
+                    "default": 7.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 7.0,
+                "tooltip": null
+            }), ("relock_wait_time", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 100.0,
+                "tooltip": null
+            }), ("lock_wait_time", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 100.0,
+                "tooltip": null
+            }), ("relock_laser_steps", {
+                "desc": {
+                    "default": 3000,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 3000,
+                "tooltip": null
+            }), ("plate_voltage", {
+                "desc": {
+                    "default": 0,
+                    "max": 30000.0,
+                    "min": 0,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "int",
+                    "unit": "V"
+                },
+                "group": null,
+                "state": 0,
+                "tooltip": null
+            }), ("yag_fire_time", {
+                "desc": {
+                    "default": 30,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 30,
+                "tooltip": null
+            }), ("sampler_delay_time", {
+                "desc": {
+                    "default": 25,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 25,
+                "tooltip": null
+            }), ("repetition_time", {
+                "desc": {
+                    "default": 0.5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "s"
+                },
+                "group": null,
+                "state": 0.5,
+                "tooltip": null
+            }), ("yag_power", {
+                "desc": {
+                    "default": 13.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 13.0,
+                "tooltip": null
+            }), ("he_flow", {
+                "desc": {
+                    "default": 0.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "sccm"
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            }), ("he_flow_wait", {
+                "desc": {
+                    "default": 2.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "s"
+                },
+                "group": null,
+                "state": 2.0,
+                "tooltip": null
+            }), ("yag_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("yag_check", {
+                "desc": {
+                    "default": true,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": true,
+                "tooltip": null
+            }), ("blue_check", {
+                "desc": {
+                    "default": true,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": true,
+                "tooltip": null
+            }), ("uniblitz_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("wavemeter_lock_check", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("randomize_scan", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("slowing_laser_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("slowing_laser_start_time", {
+                "desc": {
+                    "default": 1.0,
+                    "max": null,
+                    "min": 0.001,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 1.0,
+                "tooltip": null
+            }), ("slowing_laser_duration", {
+                "desc": {
+                    "default": 1.0,
+                    "max": null,
+                    "min": 0.001,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 1.0,
+                "tooltip": null
+            }), ("dds_attenuation", {
+                "desc": {
+                    "default": 10.0,
+                    "max": 31.5,
+                    "min": 0.0,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "dB"
+                },
+                "group": null,
+                "state": 10.0,
+                "tooltip": null
+            }), ("dds_amplitude_dBm", {
+                "desc": {
+                    "default": -100.0,
+                    "max": 11.0,
+                    "min": -100.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": -100.0,
+                "tooltip": null
+            }), ("slowing_vel_high", {
+                "desc": {
+                    "default": 100.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "m/s"
+                },
+                "group": null,
+                "state": 100.0,
+                "tooltip": null
+            }), ("slowing_vel_low", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "m/s"
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            }), ("velocity", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "m/s"
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            }), ("offset_laser_Davos", {
+                "desc": {
+                    "default": 375.76315,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": null,
+                "state": 375.76315,
+                "tooltip": null
+            }), ("offset_laser_Hodor", {
+                "desc": {
+                    "default": 375.76329,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": null,
+                "state": 375.76329,
+                "tooltip": null
+            }), ("offset_laser_Daenerys", {
+                "desc": {
+                    "default": 286.86,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": null,
+                "state": 286.86,
+                "tooltip": null
+            }), ("scanning_laser", {
+                "desc": {
+                    "choices": ["Davos", "Hodor", "Daenerys"],
+                    "default": "Hodor",
+                    "ty": "EnumerationValue"
+                },
+                "group": null,
+                "state": "Hodor",
+                "tooltip": null
+            }), ("min_scan_value", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.001,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 100.0,
+                "tooltip": null
+            }), ("max_scan_value", {
+                "desc": {
+                    "default": 200.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.001,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 200.0,
+                "tooltip": null
+            }), ("scanning_parameter", {
+                "desc": {
+                    "choices": ["microwave_power", "microwave_frequency", "offset_laser_Daenerys", "he_flow", "repetition_time", "offset_laser_Hodor", "offset_laser_Davos", "cavity_ramp", "dds_frequency", "velocity", "slowing_laser_duration", "slowing_laser_start_time"],
+                    "default": "microwave_power",
+                    "ty": "EnumerationValue"
+                },
+                "group": null,
+                "state": "microwave_power",
+                "tooltip": null
+            }), ("setpoint_count", {
+                "desc": {
+                    "default": 3,
+                    "max": null,
+                    "min": 1,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "steps to scan"
+                },
+                "group": null,
+                "state": 3,
+                "tooltip": null
+            }), ("no_of_averages", {
+                "desc": {
+                    "default": 1,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "averages"
+                },
+                "group": null,
+                "state": 1,
+                "tooltip": null
+            })]),
+            "repo:Modular/Slowing_Scan": OrderedDict([("scope_count", {
+                "desc": {
+                    "default": 400,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "reads per shot"
+                },
+                "group": "Sequence settings",
+                "state": 400,
+                "tooltip": null
+            }), ("time_step_size", {
+                "desc": {
+                    "default": 100,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "us"
+                },
+                "group": "Sequence settings",
+                "state": 100,
+                "tooltip": null
+            }), ("slice_min", {
+                "desc": {
+                    "default": 6.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 6.0,
+                "tooltip": null
+            }), ("slice_max", {
+                "desc": {
+                    "default": 7.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 7.0,
+                "tooltip": null
+            }), ("pmt_slice_min", {
+                "desc": {
+                    "default": 5.5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 5.5,
+                "tooltip": null
+            }), ("pmt_slice_max", {
+                "desc": {
+                    "default": 7.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 7.0,
+                "tooltip": null
+            }), ("relock_wait_time", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 100.0,
+                "tooltip": null
+            }), ("lock_wait_time", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Sequence settings",
+                "state": 100.0,
+                "tooltip": null
+            }), ("relock_laser_steps", {
+                "desc": {
+                    "default": 3000,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": "Sequence settings",
+                "state": 3000,
+                "tooltip": null
+            }), ("plate_voltage", {
+                "desc": {
+                    "default": 0,
+                    "max": 30000.0,
+                    "min": 0,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "int",
+                    "unit": "V"
+                },
+                "group": "Misc",
+                "state": 0,
+                "tooltip": null
+            }), ("yag_fire_time", {
+                "desc": {
+                    "default": 30,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Yag and Helium flow",
+                "state": 30,
+                "tooltip": null
+            }), ("sampler_delay_time", {
+                "desc": {
+                    "default": 25,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Yag and Helium flow",
+                "state": 25,
+                "tooltip": null
+            }), ("repetition_time", {
+                "desc": {
+                    "default": 0.5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "s"
+                },
+                "group": "Yag and Helium flow",
+                "state": 0.5,
+                "tooltip": null
+            }), ("yag_power", {
+                "desc": {
+                    "default": 13.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": "Yag and Helium flow",
+                "state": 13.0,
+                "tooltip": null
+            }), ("he_flow", {
+                "desc": {
+                    "default": 0.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "sccm"
+                },
+                "group": "Yag and Helium flow",
+                "state": 1.0,
+                "tooltip": null
+            }), ("he_flow_wait", {
+                "desc": {
+                    "default": 2.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "s"
+                },
+                "group": "Yag and Helium flow",
+                "state": 2.0,
+                "tooltip": null
+            }), ("yag_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": true,
+                "tooltip": null
+            }), ("yag_check", {
+                "desc": {
+                    "default": true,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": false,
+                "tooltip": null
+            }), ("blue_check", {
+                "desc": {
+                    "default": true,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": false,
+                "tooltip": null
+            }), ("uniblitz_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": false,
+                "tooltip": null
+            }), ("wavemeter_lock_check", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": false,
+                "tooltip": null
+            }), ("randomize_scan", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": "Switches",
+                "state": false,
+                "tooltip": null
+            }), ("slowing_laser_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": "Slowing laser",
+                "state": true,
+                "tooltip": null
+            }), ("slowing_laser_start_time", {
+                "desc": {
+                    "default": 1.0,
+                    "max": null,
+                    "min": 0.001,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Slowing laser",
+                "state": 2.6,
+                "tooltip": null
+            }), ("slowing_laser_duration", {
+                "desc": {
+                    "default": 1.0,
+                    "max": null,
+                    "min": 0.001,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "ms"
+                },
+                "group": "Slowing laser",
+                "state": 1.75,
+                "tooltip": null
+            }), ("dds_attenuation", {
+                "desc": {
+                    "default": 10.0,
+                    "max": 31.5,
+                    "min": 0.0,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "dB"
+                },
+                "group": "Slowing laser",
+                "state": 10.0,
+                "tooltip": null
+            }), ("dds_amplitude_dBm", {
+                "desc": {
+                    "default": -100.0,
+                    "max": 11.0,
+                    "min": -100.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": "Slowing laser",
+                "state": -100.0,
+                "tooltip": null
+            }), ("slowing_vel_high", {
+                "desc": {
+                    "default": 100.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "m/s"
+                },
+                "group": "Slowing laser",
+                "state": 165.0,
+                "tooltip": null
+            }), ("slowing_vel_low", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "m/s"
+                },
+                "group": "Slowing laser",
+                "state": 150.0,
+                "tooltip": null
+            }), ("velocity", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 1000.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "m/s"
+                },
+                "group": "Slowing laser",
+                "state": 0.0,
+                "tooltip": null
+            }), ("offset_laser_Davos", {
+                "desc": {
+                    "default": 375.76315,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": "Laser offsets",
+                "state": 375.76315,
+                "tooltip": null
+            }), ("offset_laser_Hodor", {
+                "desc": {
+                    "default": 375.76329,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": "Laser offsets",
+                "state": 371.778616,
+                "tooltip": null
+            }), ("offset_laser_Daenerys", {
+                "desc": {
+                    "default": 286.86,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "THz"
+                },
+                "group": "Laser offsets",
+                "state": 286.86,
+                "tooltip": null
+            }), ("scanning_laser", {
+                "desc": {
+                    "choices": ["Davos", "Hodor", "Daenerys"],
+                    "default": "Hodor",
+                    "ty": "EnumerationValue"
+                },
+                "group": "Scanning parameters",
+                "state": "Hodor",
+                "tooltip": null
+            }), ("min_scan_value", {
+                "desc": {
+                    "default": 100.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.001,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": "Scanning parameters",
+                "state": 120.0,
+                "tooltip": null
+            }), ("max_scan_value", {
+                "desc": {
+                    "default": 200.0,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.001,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": "Scanning parameters",
+                "state": 165.0,
+                "tooltip": null
+            }), ("scanning_parameter", {
+                "desc": {
+                    "choices": ["microwave_power", "microwave_frequency", "offset_laser_Daenerys", "he_flow", "repetition_time", "offset_laser_Hodor", "offset_laser_Davos", "cavity_ramp", "dds_frequency", "velocity", "slowing_laser_duration", "slowing_laser_start_time"],
+                    "default": "microwave_power",
+                    "ty": "EnumerationValue"
+                },
+                "group": "Scanning parameters",
+                "state": "velocity",
+                "tooltip": null
+            }), ("setpoint_count", {
+                "desc": {
+                    "default": 3,
+                    "max": null,
+                    "min": 1,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "steps to scan"
+                },
+                "group": "Scanning parameters",
+                "state": 13,
+                "tooltip": null
+            }), ("no_of_averages", {
+                "desc": {
+                    "default": 1,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "averages"
+                },
+                "group": "Scanning parameters",
+                "state": 13,
+                "tooltip": null
+            })]),
+            "repo:Test_Functions/AWG_Test": OrderedDict([("amplitude_dBm", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 11.0,
+                    "min": -100.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 1.0,
+                "tooltip": null
+            }), ("frequency", {
+                "desc": {
+                    "default": 10.0,
+                    "max": 800.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "MHz"
+                },
+                "group": null,
+                "state": 10.0,
+                "tooltip": null
+            }), ("attenuation", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 31.5,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "dB"
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            }), ("dds_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("dc_offset", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 1.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "V"
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            })]),
+            "repo:Test_Functions/BK4053_General_Scan": OrderedDict([("amplitude_dBm", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 11.0,
+                    "min": -100.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            }), ("frequency", {
+                "desc": {
+                    "default": 10.0,
+                    "max": 800.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "MHz"
+                },
+                "group": null,
+                "state": 10.0,
+                "tooltip": null
+            }), ("attenuation", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 31.5,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "dB"
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            }), ("dds_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("dc_offset", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 1.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "V"
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            })]),
+            "repo:Test_Functions/DDSControl": OrderedDict([("amplitude_dBm", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 11.0,
+                    "min": -100.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 11.0,
+                "tooltip": null
+            }), ("frequency", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 800.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "MHz"
+                },
+                "group": null,
+                "state": 40.0,
+                "tooltip": null
+            }), ("attenuation", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 31.5,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "dB"
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            }), ("dds_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            })]),
+            "repo:Test_Functions/Reset_All_DDS": OrderedDict([]),
+            "repo:Test_Functions/Rigol_General_Scan": OrderedDict([("amplitude_dBm", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 11.0,
+                    "min": -100.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            }), ("frequency", {
+                "desc": {
+                    "default": 10.0,
+                    "max": 800.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "MHz"
+                },
+                "group": null,
+                "state": 10.0,
+                "tooltip": null
+            }), ("attenuation", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 31.5,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "dB"
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            }), ("dds_on", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": null,
+                "state": false,
+                "tooltip": null
+            }), ("dc_offset", {
+                "desc": {
+                    "default": 0.0,
+                    "max": 1.0,
+                    "min": 0.0,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "type": "auto",
+                    "unit": "V"
+                },
+                "group": null,
+                "state": 0.0,
+                "tooltip": null
+            })])
+        },
+        "docks": {
+            "repo:Modular/Calibrate_Wavemeter": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x01Y\x00\x00\x00\xed\x00\x00\x04\xdc\x00\x00\x02\xea\x00\x00\x01Y\x00\x00\x00\xed\x00\x00\x04\xdc\x00\x00\x02\xea\x00\x00\x00\x01\x00\x00\x00\x00\x07\x80\x00\x00\x01Y\x00\x00\x00\xed\x00\x00\x04\xdc\x00\x00\x02\xea',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:Modular/General_MW_Scan": {
+                "args": {
+                    "expanded": ["Misc", "Slowing laser", "Scanning parameters"],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\xee\x00\x00\x03\x83\x00\x00\x02\xeb\x00\x00\x00\x00\x00\x00\x00\xee\x00\x00\x03\x83\x00\x00\x02\xeb\x00\x00\x00\x01\x00\x00\x00\x00\x07\x80\x00\x00\x00\x00\x00\x00\x00\xee\x00\x00\x03\x83\x00\x00\x02\xeb',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:Modular/General_Scan": {
+                "args": {
+                    "expanded": ["Sequence settings", "Switches", "Slowing laser", "Laser offsets", "Scanning parameters"],
+                    "scroll": 994
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04G\x00\x00\x02\xeb\x00\x00\x00\x00\x00\x00\x00\x14\x00\x00\x02\xa1\x00\x00\x01U\x00\x00\x00\x01\x02\x00\x00\x00\x07\x80\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04G\x00\x00\x02\xeb',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:Modular/Rubidium_SAS_Spectroscopy": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 968
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\xed\x00\x00\x03\x83\x00\x00\x02\xea\x00\x00\x00\x00\x00\x00\x00\xed\x00\x00\x03\x83\x00\x00\x02\xea\x00\x00\x00\x01\x00\x00\x00\x00\x07\x80\x00\x00\x00\x00\x00\x00\x00\xed\x00\x00\x03\x83\x00\x00\x02\xea',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:Modular/SAS_General_Spectroscopy": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x02]\x00\x00\x00\x14\x00\x00\x05\xe0\x00\x00\x02\x11\x00\x00\x02]\x00\x00\x00\x14\x00\x00\x05\xe0\x00\x00\x02\x11\x00\x00\x00\x01\x00\x00\x00\x00\x07\x80\x00\x00\x02]\x00\x00\x00\x14\x00\x00\x05\xe0\x00\x00\x02\x11',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:Modular/Slowing_Scan": {
+                "args": {
+                    "expanded": ["Yag and Helium flow", "Switches", "Slowing laser", "Laser offsets", "Scanning parameters"],
+                    "scroll": 534
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\xff\xff\xffv\x00\x00\x00\x14\x00\x00\x02\xf9\x00\x00\x02\x11\xff\xff\xffv\x00\x00\x00\x14\x00\x00\x02\xf9\x00\x00\x02\x11\x00\x00\x00\x01\x00\x00\x00\x00\x07\x80\xff\xff\xffv\x00\x00\x00\x14\x00\x00\x02\xf9\x00\x00\x02\x11',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:Test_Functions/AWG_Test": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14\x00\x00\x02\xa1\x00\x00\x01U\x00\x00\x00\x00\x00\x00\x00\x14\x00\x00\x02\xa1\x00\x00\x01U\x00\x00\x00\x01\x00\x00\x00\x00\x07\x80\x00\x00\x00\x00\x00\x00\x00\x14\x00\x00\x02\xa1\x00\x00\x01U',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:Test_Functions/BK4053_General_Scan": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x02]\x00\x00\x00\x14\x00\x00\x05\xe0\x00\x00\x02\x11\x00\x00\x02]\x00\x00\x00\x14\x00\x00\x05\xe0\x00\x00\x02\x11\x00\x00\x00\x01\x00\x00\x00\x00\x07\x80\x00\x00\x02]\x00\x00\x00\x14\x00\x00\x05\xe0\x00\x00\x02\x11',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:Test_Functions/DDSControl": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x01Y\x00\x00\x00\x14\x00\x00\x04\xdc\x00\x00\x02\x11\x00\x00\x01Y\x00\x00\x00\x14\x00\x00\x04\xdc\x00\x00\x02\x11\x00\x00\x00\x01\x00\x00\x00\x00\x07\x80\x00\x00\x01Y\x00\x00\x00\x14\x00\x00\x04\xdc\x00\x00\x02\x11',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:Test_Functions/Reset_All_DDS": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x01Y\x00\x00\x00\xed\x00\x00\x04\xdc\x00\x00\x02\xea\x00\x00\x01Y\x00\x00\x00\xed\x00\x00\x04\xdc\x00\x00\x02\xea\x00\x00\x00\x01\x00\x00\x00\x00\x07\x80\x00\x00\x01Y\x00\x00\x00\xed\x00\x00\x04\xdc\x00\x00\x02\xea',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:Test_Functions/Rigol_General_Scan": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x02]\x00\x00\x00\xee\x00\x00\x05\xe0\x00\x00\x02\xeb\x00\x00\x02]\x00\x00\x00\xee\x00\x00\x05\xe0\x00\x00\x02\xeb\x00\x00\x00\x01\x00\x00\x00\x00\x07\x80\x00\x00\x02]\x00\x00\x00\xee\x00\x00\x05\xe0\x00\x00\x02\xeb',
+                "hdf5_load_directory": "/home/molecules"
+            }
+        },
+        "open_docks": {"repo:Modular/General_MW_Scan", "repo:Modular/Calibrate_Wavemeter", "repo:Test_Functions/DDSControl", "repo:Test_Functions/Rigol_General_Scan", "repo:Test_Functions/AWG_Test", "repo:Modular/Slowing_Scan", "repo:Test_Functions/Reset_All_DDS", "repo:Test_Functions/BK4053_General_Scan", "repo:Modular/General_Scan", "repo:Modular/Rubidium_SAS_Spectroscopy", "repo:Modular/SAS_General_Spectroscopy"},
+        "options": {
+            "repo:Modular/Calibrate_Wavemeter": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:Modular/General_MW_Scan": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:Modular/General_Scan": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:Modular/Rubidium_SAS_Spectroscopy": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:Modular/SAS_General_Spectroscopy": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:Modular/Slowing_Scan": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:Test_Functions/AWG_Test": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:Test_Functions/BK4053_General_Scan": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:Test_Functions/DDSControl": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:Test_Functions/Reset_All_DDS": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:Test_Functions/Rigol_General_Scan": {
+                "log_level": 30,
+                "repo_rev": null
+            }
+        },
+        "scheduling": {
+            "repo:Modular/Calibrate_Wavemeter": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:Modular/General_MW_Scan": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:Modular/General_Scan": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:Modular/Rubidium_SAS_Spectroscopy": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:Modular/SAS_General_Spectroscopy": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:Modular/Slowing_Scan": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:Test_Functions/AWG_Test": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:Test_Functions/BK4053_General_Scan": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:Test_Functions/DDSControl": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:Test_Functions/Reset_All_DDS": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:Test_Functions/Rigol_General_Scan": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            }
+        }
+    },
+    "ExplorerDock": {"current_directory": ""},
+    "LogDockManager": {"log0": {
+        "freetext_filter": "",
+        "header": b'\x00\x00\x00\xff\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x05E\x00\x00\x00\x02\x01\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00d\xff\xff\xff\xff\x00\x00\x00\x81\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00d\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x04\xe1\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x03\xe8\x00\x00\x00\x00d',
+        "min_level_idx": 0
+    }},
+    "MainWindow": {
+        "geometry": b'\x01\xd9\xd0\xcb\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x07\x7f\x00\x00\x047\x00\x00\x01\xd0\x00\x00\x00\xa1\x00\x00\x06\xbb\x00\x00\x03&\x00\x00\x00\x01\x02\x00\x00\x00\x07\x80\x00\x00\x00\x00\x00\x00\x00%\x00\x00\x07\x7f\x00\x00\x047',
+        "state": b"\x00\x00\x00\xff\x00\x00\x00\x00\xfd\x00\x00\x00\x02\x00\x00\x00\x01\x00\x00\x032\x00\x00\x02\xec\xfc\x02\x00\x00\x00\x16\xfc\x00\x00\x00\x00\x00\x00\x02\xec\x00\x00\x01S\x01\x00\x00\x1c\xfa\x00\x00\x00\x05\x02\x00\x00\x00\x06\xfb\x00\x00\x00\x12\x00S\x00h\x00o\x00r\x00t\x00c\x00u\x00t\x00s\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x016\x00\xff\xff\xff\xfb\x00\x00\x00\x06\x00T\x00T\x00L\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00Y\x00\xff\xff\xff\xfb\x00\x00\x00\x06\x00D\x00D\x00S\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00\x13\x00\xff\xff\xff\xfb\x00\x00\x00\x06\x00D\x00A\x00C\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00Y\x00\xff\xff\xff\xfb\x00\x00\x00\x10\x00D\x00a\x00t\x00a\x00s\x00e\x00t\x00s\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00\x8a\x00\xff\xff\xff\xfb\x00\x00\x00\x0e\x00A\x00p\x00p\x00l\x00e\x00t\x00s\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00Y\x00\xff\xff\xff\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x001\x02\x00\x00\t.\x00\x00\x01B\x00\x00\x02p\x00\x00\x02\xbd\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x003\x02\x00\x00\x08v\x00\x00\x01E\x00\x00\x02b\x00\x00\x00U\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x000\x03\x00\x00\x0f\x12\x00\x00\x00\x18\x00\x00\x023\x00\x00\x01w\xfb\x00\x00\x00\x10\x00a\x00p\x00p\x00l\x00e\x00t\x001\x000\x03\x00\x00\x0f\n\x00\x00\x03\xa2\x00\x00\x00\xf9\x00\x00\x00\x96\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x006\x02\x00\x00\x11S\x00\x00\x00\x1e\x00\x00\x02\x91\x00\x00\x01r\xfb\x00\x00\x00\x10\x00a\x00p\x00p\x00l\x00e\x00t\x001\x002\x02\x00\x00\x11`\x00\x00\x02\xc2\x00\x00\x02\x9f\x00\x00\x01v\xfb\x00\x00\x00\x10\x00a\x00p\x00p\x00l\x00e\x00t\x001\x003\x03\x00\x00\x0f\x07\x00\x00\x03\r\x00\x00\x01\x03\x00\x00\x00\x92\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x002\x02\x00\x00\x10\x17\x00\x00\x02\xe4\x00\x00\x01\xf8\x00\x00\x01O\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x000\x02\x00\x00\x0f\x12\x00\x00\x00\x18\x00\x00\x01h\x00\x00\x00\xaa\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x004\x03\x00\x00\x0f\n\x00\x00\x02P\x00\x00\x01\x04\x00\x00\x00\xb3\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x009\x02\x00\x00\x14\x02\x00\x00\x00 \x00\x00\x02n\x00\x00\x01k\xfb\x00\x00\x00\x10\x00a\x00p\x00p\x00l\x00e\x00t\x001\x004\x02\x00\x00\x14\x11\x00\x00\x02\xb5\x00\x00\x02X\x00\x00\x01p\xfb\x00\x00\x00\x10\x00a\x00p\x00p\x00l\x00e\x00t\x001\x005\x02\x00\x00\x11k\x00\x00\x01\x94\x00\x00\x02\x93\x00\x00\x01#\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x005\x02\x00\x00\x10\x1c\x00\x00\x02\xc0\x00\x00\x01'\x00\x00\x00\xaf\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x007\x03\x00\x00\x12\x17\x00\x00\x02\xe0\x00\x00\x01\xe0\x00\x00\x01R\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x002\x03\x00\x00\x10\x17\x00\x00\x02\xe4\x00\x00\x01\xf8\x00\x00\x01O\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x008\x03\x00\x00\x0f\t\x00\x00\x01\x97\x00\x00\x01\x08\x00\x00\x00\xa8\xfb\x00\x00\x00\x10\x00a\x00p\x00p\x00l\x00e\x00t\x001\x008\x03\x00\x00\x14\r\x00\x00\x01\x92\x00\x00\x02^\x00\x00\x01G\xfb\x00\x00\x00\x10\x00a\x00p\x00p\x00l\x00e\x00t\x001\x001\x03\x00\x00\x14\n\x00\x00\x02\xe5\x00\x00\x02`\x00\x00\x01L\xfb\x00\x00\x00\x10\x00a\x00p\x00p\x00l\x00e\x00t\x001\x007\x03\x00\x00\x10!\x00\x00\x01\x94\x00\x00\x01\xea\x00\x00\x01G\xfb\x00\x00\x00\x10\x00a\x00p\x00p\x00l\x00e\x00t\x001\x006\x03\x00\x00\x12\x0f\x00\x00\x01\x93\x00\x00\x01\xe8\x00\x00\x01G\x00\x00\x00\x03\x00\x00\x07\x80\x00\x00\x01!\xfc\x01\x00\x00\x00\x02\xfc\x00\x00\x00\x00\x00\x00\x05g\x00\x00\x01\x81\x00\xff\xff\xff\xfa\x00\x00\x00\x00\x01\x00\x00\x00\x02\xfb\x00\x00\x00\x08\x00l\x00o\x00g\x000\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x01\x81\x00\xff\xff\xff\xfb\x00\x00\x00\x10\x00S\x00c\x00h\x00e\x00d\x00u\x00l\x00e\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00F\x00\xff\xff\xff\xfb\x00\x00\x00\x10\x00E\x00x\x00p\x00l\x00o\x00r\x00e\x00r\x01\x00\x00\x05m\x00\x00\x02\x13\x00\x00\x01\x18\x00\xff\xff\xff\x00\x00\x04H\x00\x00\x02\xec\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x08\x00\x00\x00\x08\xfc\x00\x00\x00\x00"
+    },
+    "ScheduleDock": b'\x00\x00\x00\xff\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04z\x00\x00\x00\x08\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00d\xff\xff\xff\xff\x00\x00\x00\x84\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00?\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00l\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x90\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x009\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x90\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x01\x0e\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\xb4\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\xb4\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x03\xe8\x00\x00\x00\x00\x00',
+    "ShortcutsDock": {
+        0: "",
+        1: "",
+        2: "",
+        3: "",
+        4: "",
+        5: "",
+        6: "",
+        7: "",
+        8: "",
+        9: "",
+        10: "",
+        11: ""
+    }
+}

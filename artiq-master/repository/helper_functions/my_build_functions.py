@@ -82,6 +82,8 @@ def load_variables(self):
 def load_attributes(self):
 
     self.setattr_device('core') # Core Artiq Device (required)
+
+    # load TTLs
     self.setattr_device('ttl3') # trigger in, sync to pulse tube
     self.setattr_device('ttl4') # flash-lamp
     self.setattr_device('ttl6') # q-switch
@@ -95,14 +97,16 @@ def load_attributes(self):
     
     self.setattr_device('ttl13') # relay 
 
+    # load sampler
     self.setattr_device('sampler0') # adc voltage sampler
     self.setattr_device('sampler1') # adc voltage sampler
     self.setattr_device('scheduler') # scheduler used
     
+    # load dc out
     self.setattr_device('zotino0') # for analog output voltages
 
+    # load dds
     self.dds = self.get_device("urukul0_ch0")   # for DDS ch0
-    #self.cpld = self.get_device("urukul0_cpld") # cpld for DDS ch0
 
     return
 
@@ -117,10 +121,15 @@ def load_parameters_sequence_settings(self):
     my_setattr(self, 'scope_count',     NumberValue(default=400,unit='reads per shot',scale=1,ndecimals=0,step=1), group = _group)
 
     my_setattr(self, 'time_step_size',  NumberValue(default=100,unit='us',scale=1,ndecimals=0,step=1), group = _group)
-    my_setattr(self, 'slice_min',       NumberValue(default=6,unit='ms',scale=1,ndecimals=1,step=0.1), group = _group)
-    my_setattr(self, 'slice_max',       NumberValue(default=7,unit='ms',scale=1,ndecimals=1,step=0.1), group = _group)
-    my_setattr(self, 'pmt_slice_min',   NumberValue(default=5.5,unit='ms',scale=1,ndecimals=1,step=0.1), group = _group)
-    my_setattr(self, 'pmt_slice_max',   NumberValue(default=7,unit='ms',scale=1,ndecimals=1,step=0.1), group = _group)
+    
+    my_setattr(self, 'incell_ch0_int_min', NumberValue(default=6,unit='ms',scale=1,ndecimals=1,step=0.1), group = _group)
+    my_setattr(self, 'incell_ch0_int_max', NumberValue(default=7,unit='ms',scale=1,ndecimals=1,step=0.1), group = _group)
+    
+    my_setattr(self, 'pmt_ch2_int_min',    NumberValue(default=5.5,unit='ms',scale=1,ndecimals=1,step=0.1), group = _group)
+    my_setattr(self, 'pmt_ch2_int_max',    NumberValue(default=7,unit='ms',scale=1,ndecimals=1,step=0.1), group = _group)
+
+    my_setattr(self, 'pmt_ch6_int_min',    NumberValue(default=5.5,unit='ms',scale=1,ndecimals=1,step=0.1), group = _group)
+    my_setattr(self, 'pmt_ch6_int_max',    NumberValue(default=7,unit='ms',scale=1,ndecimals=1,step=0.1), group = _group)
 
     my_setattr(self, 'relock_wait_time',    NumberValue(default=100,unit='ms',scale=1,ndecimals=1,step=1), group = _group)
     my_setattr(self, 'lock_wait_time',      NumberValue(default=100,unit='ms',scale=1,ndecimals=1,step=1), group = _group)

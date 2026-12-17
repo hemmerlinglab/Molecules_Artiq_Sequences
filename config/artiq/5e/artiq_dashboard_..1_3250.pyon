@@ -1,0 +1,1398 @@
+{
+    "AppletsCCBDock": {
+        "applets": [("applet", 0, true, "IN-CELL", {
+            "command": "${artiq_applet}plot_xy absorption --x times --error ERROR_DATASET --fit FIT_DATASET",
+            "ty": "command"
+        }, null), ("applet", 1, true, "FIRE CHECK", {
+            "command": "${artiq_applet}plot_xy fire_check --x times --error ERROR_DATASET --fit FIT_DATASET",
+            "ty": "command"
+        }, null), ("applet", 2, true, "PMT", {
+            "command": "${artiq_applet}plot_xy pmt --x times --error ERROR_DATASET --fit FIT_DATASET",
+            "ty": "command"
+        }, null), ("applet", 3, true, "IN-CELL SPECTRUM", {
+            "command": "${artiq_applet}plot_xy spectrum --x freqs --error ERROR_DATASET --fit FIT_DATASET",
+            "ty": "command"
+        }, null), ("applet", 5, true, "PMT SPECTRUM", {
+            "command": "${artiq_applet}plot_xy pmt_spectrum --x freqs --error ERROR_DATASET --fit FIT_DATASET",
+            "ty": "command"
+        }, null), ("applet", 6, false, "SLOW CHECK", {
+            "command": "${artiq_applet}plot_xy slow_check --x times --error ERROR_DATASET --fit FIT_DATASET",
+            "ty": "command"
+        }, b"\x01\xd9\xd0\xcb\x00\x02\x00\x00\x00\x00\x04'\x00\x00\x01\xfc\x00\x00\x076\x00\x00\x02\xdd\x00\x00\x04'\x00\x00\x01\xfc\x00\x00\x076\x00\x00\x02\xdd\x00\x00\x00\x00\x00\x00\x00\x00\x07\x80"), ("applet", 7, true, "TARGET_IMG_INCELL", {
+            "command": "${artiq_applet}image target_img_incell",
+            "ty": "command"
+        }, null), ("applet", 8, true, "TARGET_IMG_FLUO", {
+            "command": "${artiq_applet}image target_img_fluo",
+            "ty": "command"
+        }, null), ("applet", 4, true, "BLUE CHECK", {
+            "command": "${artiq_applet}plot_xy spec_check --x times --error ERROR_DATASET --fit FIT_DATASET",
+            "ty": "command"
+        }, null), ("applet", 9, false, "testimg", {
+            "command": "${artiq_applet}new_image target_img_incell",
+            "ty": "command"
+        }, b'\x01\xd9\xd0\xcb\x00\x02\x00\x00\x00\x00\x08T\x00\x00\x01\xaa\x00\x00\t\xbb\x00\x00\x02S\x00\x00\x08T\x00\x00\x01\xaa\x00\x00\t\xbb\x00\x00\x02S\x00\x00\x00\x02\x00\x00\x00\x00\x07\x80')],
+        "ccbp_global": "create"
+    },
+    "DatasetsDock": b'\x00\x00\x00\xff\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02l\x00\x00\x00\x03\x01\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00d\xff\xff\xff\xff\x00\x00\x00\x81\x00\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00d\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00d\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x01\xa4\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x03\xe8\x00\x00\x00\x00d',
+    "ExperimentManager": {
+        "arguments": {
+            "repo:ABLATION_TEST": OrderedDict([("scope_count", {
+                "desc": {
+                    "default": 400,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 400,
+                "tooltip": null
+            }), ("scan_count", {
+                "desc": {
+                    "default": 10,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 10000,
+                "tooltip": null
+            })]),
+            "repo:Aluminum spectroscopy (simulation)": OrderedDict([("photon_limit_low", {
+                "desc": {
+                    "default": 10,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 2,
+                    "scale": 1.0,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 10,
+                "tooltip": null
+            }), ("photon_limit_high", {
+                "desc": {
+                    "default": 15,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 2,
+                    "scale": 1.0,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 15,
+                "tooltip": null
+            })]),
+            "repo:ArgumentsDemo": OrderedDict([("pyon_value", {
+                "desc": {
+                    "default": "42",
+                    "ty": "PYONValue"
+                },
+                "group": null,
+                "state": "42",
+                "tooltip": null
+            }), ("number", {
+                "desc": {
+                    "default": 4.2e-05,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 4,
+                    "scale": 1e-06,
+                    "step": 1e-07,
+                    "ty": "NumberValue",
+                    "unit": "us"
+                },
+                "group": null,
+                "state": 4.2e-05,
+                "tooltip": null
+            }), ("integer", {
+                "desc": {
+                    "default": 42,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 42,
+                "tooltip": null
+            }), ("string", {
+                "desc": {
+                    "default": "Hello World",
+                    "ty": "StringValue"
+                },
+                "group": null,
+                "state": "Hello World",
+                "tooltip": null
+            }), ("scan", {
+                "desc": {
+                    "default": [{
+                        "repetitions": 1,
+                        "ty": "NoScan",
+                        "value": 325
+                    }],
+                    "global_max": 400,
+                    "global_min": null,
+                    "global_step": 0.1,
+                    "ndecimals": 6,
+                    "scale": 1.0,
+                    "ty": "Scannable",
+                    "unit": ""
+                },
+                "group": null,
+                "state": {
+                    "CenterScan": {
+                        "center": 0.0,
+                        "randomize": false,
+                        "span": 100.0,
+                        "step": 10.0
+                    },
+                    "ExplicitScan": {"sequence": []},
+                    "NoScan": {
+                        "repetitions": 1,
+                        "value": 325
+                    },
+                    "RangeScan": {
+                        "npoints": 10,
+                        "randomize": false,
+                        "start": 0.0,
+                        "stop": 100.0
+                    },
+                    "selected": "NoScan"
+                },
+                "tooltip": null
+            }), ("boolean", {
+                "desc": {
+                    "default": true,
+                    "ty": "BooleanValue"
+                },
+                "group": "Group",
+                "state": true,
+                "tooltip": null
+            }), ("enum", {
+                "desc": {
+                    "choices": ["foo", "bar", "quux"],
+                    "default": "foo",
+                    "ty": "EnumerationValue"
+                },
+                "group": "Group",
+                "state": "foo",
+                "tooltip": null
+            }), ("sc1_scan", {
+                "desc": {
+                    "default": [{
+                        "repetitions": 1,
+                        "ty": "NoScan",
+                        "value": 3250
+                    }, {
+                        "npoints": 6,
+                        "randomize": true,
+                        "seed": null,
+                        "start": 10,
+                        "stop": 20,
+                        "ty": "RangeScan"
+                    }],
+                    "global_max": null,
+                    "global_min": null,
+                    "global_step": 100.0,
+                    "ndecimals": 2,
+                    "scale": 1000.0,
+                    "ty": "Scannable",
+                    "unit": "kHz"
+                },
+                "group": "Flux capacitor",
+                "state": {
+                    "CenterScan": {
+                        "center": 0.0,
+                        "randomize": false,
+                        "span": 100000.0,
+                        "step": 10000.0
+                    },
+                    "ExplicitScan": {"sequence": []},
+                    "NoScan": {
+                        "repetitions": 1,
+                        "value": 3250
+                    },
+                    "RangeScan": {
+                        "npoints": 6,
+                        "randomize": true,
+                        "seed": null,
+                        "start": 10,
+                        "stop": 20
+                    },
+                    "selected": "NoScan"
+                },
+                "tooltip": null
+            }), ("sc1_enum", {
+                "desc": {
+                    "choices": ["1", "2", "3"],
+                    "ty": "EnumerationValue"
+                },
+                "group": "Flux capacitor",
+                "state": "1",
+                "tooltip": null
+            }), ("sc2_boolean", {
+                "desc": {
+                    "default": false,
+                    "ty": "BooleanValue"
+                },
+                "group": "Transporter",
+                "state": false,
+                "tooltip": null
+            }), ("sc2_scan", {
+                "desc": {
+                    "default": [{
+                        "npoints": 49,
+                        "randomize": false,
+                        "seed": null,
+                        "start": 200,
+                        "stop": 300,
+                        "ty": "RangeScan"
+                    }],
+                    "global_max": null,
+                    "global_min": null,
+                    "global_step": 0.1,
+                    "ndecimals": 2,
+                    "scale": 1.0,
+                    "ty": "Scannable",
+                    "unit": ""
+                },
+                "group": "Transporter",
+                "state": {
+                    "CenterScan": {
+                        "center": 0.0,
+                        "randomize": false,
+                        "span": 100.0,
+                        "step": 10.0
+                    },
+                    "ExplicitScan": {"sequence": []},
+                    "NoScan": {
+                        "repetitions": 1,
+                        "value": 0.0
+                    },
+                    "RangeScan": {
+                        "npoints": 49,
+                        "randomize": false,
+                        "seed": null,
+                        "start": 200,
+                        "stop": 300
+                    },
+                    "selected": "RangeScan"
+                },
+                "tooltip": null
+            }), ("sc2_enum", {
+                "desc": {
+                    "choices": ["3", "4", "5"],
+                    "ty": "EnumerationValue"
+                },
+                "group": "Transporter",
+                "state": "3",
+                "tooltip": null
+            })]),
+            "repo:CreateCodeApplet": OrderedDict([]),
+            "repo:DAQ": OrderedDict([]),
+            "repo:DAQ1": OrderedDict([("scope_count", {
+                "desc": {
+                    "default": 600,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 600,
+                "tooltip": null
+            })]),
+            "repo:DAQ2": OrderedDict([("scope_count", {
+                "desc": {
+                    "default": 600,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 100,
+                "tooltip": null
+            })]),
+            "repo:EXPERIMENT_1": OrderedDict([("scope_count", {
+                "desc": {
+                    "default": 400,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 400,
+                "tooltip": null
+            }), ("scan_count", {
+                "desc": {
+                    "default": 2,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 1,
+                "tooltip": null
+            }), ("setpoint_count", {
+                "desc": {
+                    "default": 10,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 2,
+                "tooltip": null
+            }), ("setpoint_offset", {
+                "desc": {
+                    "default": 375.76354,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1.0,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 375.76354,
+                "tooltip": null
+            }), ("setpoint_min", {
+                "desc": {
+                    "default": -500,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": -100,
+                "tooltip": null
+            }), ("setpoint_max", {
+                "desc": {
+                    "default": 500,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 100,
+                "tooltip": null
+            })]),
+            "repo:EXPERIMENT_1_TEST": OrderedDict([("scope_count", {
+                "desc": {
+                    "default": 400,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 400,
+                "tooltip": null
+            }), ("scan_count", {
+                "desc": {
+                    "default": 2,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 10,
+                "tooltip": null
+            }), ("setpoint_count", {
+                "desc": {
+                    "default": 10,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 5,
+                "tooltip": null
+            }), ("setpoint_offset", {
+                "desc": {
+                    "default": 375.76354,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1.0,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 375.76354,
+                "tooltip": null
+            }), ("setpoint_min", {
+                "desc": {
+                    "default": -500,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": -500,
+                "tooltip": null
+            }), ("setpoint_max", {
+                "desc": {
+                    "default": 500,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 500,
+                "tooltip": null
+            })]),
+            "repo:Histograms demo": OrderedDict([]),
+            "repo:KILL": OrderedDict([]),
+            "repo:MgmtTutorial": OrderedDict([("count", {
+                "desc": {
+                    "default": 10,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 10,
+                "tooltip": null
+            })]),
+            "repo:MgmtTutorial1": OrderedDict([("count", {
+                "desc": {
+                    "default": 10,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 10,
+                "tooltip": null
+            })]),
+            "repo:Molecules/EXPERIMENT_1": OrderedDict([("scope_count", {
+                "desc": {
+                    "default": 400,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": "reads per shot"
+                },
+                "group": null,
+                "state": 400,
+                "tooltip": null
+            }), ("scan_count", {
+                "desc": {
+                    "default": 2,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": "averages"
+                },
+                "group": null,
+                "state": 2,
+                "tooltip": null
+            }), ("setpoint_count", {
+                "desc": {
+                    "default": 100,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": "setpoints"
+                },
+                "group": null,
+                "state": 100,
+                "tooltip": null
+            }), ("setpoint_offset", {
+                "desc": {
+                    "default": 375.763266,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "unit": "THz"
+                },
+                "group": null,
+                "state": 375.763266,
+                "tooltip": null
+            }), ("setpoint_min", {
+                "desc": {
+                    "default": -750,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": "MHz"
+                },
+                "group": null,
+                "state": -750,
+                "tooltip": null
+            }), ("setpoint_max", {
+                "desc": {
+                    "default": 1500,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": "MHz"
+                },
+                "group": null,
+                "state": 1500,
+                "tooltip": null
+            }), ("slowing_set", {
+                "desc": {
+                    "default": 375.763,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "unit": "THz"
+                },
+                "group": null,
+                "state": 375.763,
+                "tooltip": null
+            }), ("step_size", {
+                "desc": {
+                    "default": 60,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": "us"
+                },
+                "group": null,
+                "state": 60,
+                "tooltip": null
+            }), ("slice_min", {
+                "desc": {
+                    "default": 5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 5,
+                "tooltip": null
+            }), ("slice_max", {
+                "desc": {
+                    "default": 6,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 6,
+                "tooltip": null
+            }), ("pmt_slice_min", {
+                "desc": {
+                    "default": 5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 5,
+                "tooltip": null
+            }), ("pmt_slice_max", {
+                "desc": {
+                    "default": 6,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 6,
+                "tooltip": null
+            })]),
+            "repo:Molecules/EXPERIMENT_1_TEST": OrderedDict([("scope_count", {
+                "desc": {
+                    "default": 400,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": "reads per shot"
+                },
+                "group": null,
+                "state": 400,
+                "tooltip": null
+            }), ("scan_count", {
+                "desc": {
+                    "default": 2,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": "averages"
+                },
+                "group": null,
+                "state": 2,
+                "tooltip": null
+            }), ("setpoint_count", {
+                "desc": {
+                    "default": 10,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": "setpoints"
+                },
+                "group": null,
+                "state": 10,
+                "tooltip": null
+            }), ("setpoint_offset", {
+                "desc": {
+                    "default": 375.763266,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "unit": "THz"
+                },
+                "group": null,
+                "state": 375.763266,
+                "tooltip": null
+            }), ("setpoint_min", {
+                "desc": {
+                    "default": -750,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": "MHz"
+                },
+                "group": null,
+                "state": -750,
+                "tooltip": null
+            }), ("setpoint_max", {
+                "desc": {
+                    "default": 1500,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": "MHz"
+                },
+                "group": null,
+                "state": 1500,
+                "tooltip": null
+            }), ("slowing_set", {
+                "desc": {
+                    "default": 375.763,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 6,
+                    "scale": 1,
+                    "step": 1e-06,
+                    "ty": "NumberValue",
+                    "unit": "THz"
+                },
+                "group": null,
+                "state": 375.763,
+                "tooltip": null
+            }), ("step_size", {
+                "desc": {
+                    "default": 60,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": "us"
+                },
+                "group": null,
+                "state": 60,
+                "tooltip": null
+            }), ("slice_min", {
+                "desc": {
+                    "default": 5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 5,
+                "tooltip": null
+            }), ("slice_max", {
+                "desc": {
+                    "default": 6,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 6,
+                "tooltip": null
+            }), ("pmt_slice_min", {
+                "desc": {
+                    "default": 5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 5,
+                "tooltip": null
+            }), ("pmt_slice_max", {
+                "desc": {
+                    "default": 6,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 6,
+                "tooltip": null
+            })]),
+            "repo:Molecules/Raster_Target": OrderedDict([("scope_count", {
+                "desc": {
+                    "default": 400,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": "reads per shot"
+                },
+                "group": null,
+                "state": 400,
+                "tooltip": null
+            }), ("scan_count", {
+                "desc": {
+                    "default": 1,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": "averages"
+                },
+                "group": null,
+                "state": 2,
+                "tooltip": null
+            }), ("step_size", {
+                "desc": {
+                    "default": 60,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": "us"
+                },
+                "group": null,
+                "state": 60,
+                "tooltip": null
+            }), ("min_x", {
+                "desc": {
+                    "default": 3.5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.001,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 4.05,
+                "tooltip": null
+            }), ("max_x", {
+                "desc": {
+                    "default": 4.6,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.001,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 4.3,
+                "tooltip": null
+            }), ("steps_x", {
+                "desc": {
+                    "default": 3,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 10.0,
+                "tooltip": null
+            }), ("min_y", {
+                "desc": {
+                    "default": 3.25,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.001,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 4.95,
+                "tooltip": null
+            }), ("max_y", {
+                "desc": {
+                    "default": 5.5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 3,
+                    "scale": 1,
+                    "step": 0.001,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 5.1,
+                "tooltip": null
+            }), ("steps_y", {
+                "desc": {
+                    "default": 3,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 10.0,
+                "tooltip": null
+            }), ("pmt_slice_min", {
+                "desc": {
+                    "default": 5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 5,
+                "tooltip": null
+            }), ("pmt_slice_max", {
+                "desc": {
+                    "default": 6,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 6,
+                "tooltip": null
+            }), ("slice_min", {
+                "desc": {
+                    "default": 5,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 0.5,
+                "tooltip": null
+            }), ("slice_max", {
+                "desc": {
+                    "default": 6,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 1,
+                    "scale": 1,
+                    "step": 0.1,
+                    "ty": "NumberValue",
+                    "unit": "ms"
+                },
+                "group": null,
+                "state": 3.0,
+                "tooltip": null
+            })]),
+            "repo:Old_Stuff/ABLATION_TEST": OrderedDict([("scope_count", {
+                "desc": {
+                    "default": 400,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 400,
+                "tooltip": null
+            }), ("scan_count", {
+                "desc": {
+                    "default": 10,
+                    "max": null,
+                    "min": null,
+                    "ndecimals": 0,
+                    "scale": 1.0,
+                    "step": 1,
+                    "ty": "NumberValue",
+                    "unit": ""
+                },
+                "group": null,
+                "state": 10,
+                "tooltip": null
+            })])
+        },
+        "docks": {
+            "repo:ABLATION_TEST": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x02\x00\x00\x00\x00\x00N\x00\x00\x00r\x00\x00\x02\x9c\x00\x00\x02p\x00\x00\x00N\x00\x00\x00r\x00\x00\x02\x9c\x00\x00\x02p\x00\x00\x00\x02\x00\x00\x00\x00\x07\x80',
+                "hdf5_load_directory": "/home/molecules/software/Molecules_Artiq_Sequences/artiq-master/results/2019-07-31/16"
+            },
+            "repo:DAQ": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x02\x00\x00\xff\xff\xff\x01\x00\x00\x00$\x00\x00\x02\x84\x00\x00\x02!\xff\xff\xff\x01\x00\x00\x00$\x00\x00\x02\x84\x00\x00\x02!\x00\x00\x00\x02\x00\x00\x00\x00\x07\x80',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:DAQ1": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x02\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x03\x84\x00\x00\x01\xfd\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x03\x84\x00\x00\x01\xfd\x00\x00\x00\x02\x00\x00\x00\x00\x07\x80',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:DAQ2": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x02\x00\x00\x00\x00\x00\x17\x00\x00\x00\x0e\x00\x00\x03\x9a\x00\x00\x02\x0b\x00\x00\x00\x17\x00\x00\x00\x0e\x00\x00\x03\x9a\x00\x00\x02\x0b\x00\x00\x00\x02\x00\x00\x00\x00\x07\x80',
+                "hdf5_load_directory": "/home/molecules/software/Molecules_Artiq_Sequences/artiq-master/results/2019-07-29/16"
+            },
+            "repo:EXPERIMENT_1": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x02\x00\x00\x00\x00\x00\xc9\x00\x00\x009\x00\x00\x03\x17\x00\x00\x026\x00\x00\x00\xc9\x00\x00\x009\x00\x00\x03\x17\x00\x00\x026\x00\x00\x00\x02\x00\x00\x00\x00\x07\x80',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:EXPERIMENT_1_TEST": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\xca\x00\x00\x03p\x00\x00\x00\x00\x00\x00\x00\x00\xff\xff\xff\xfe\xff\xff\xff\xfe\x00\x00\x00\x00\x02\x00\x00\x00\x07\x80',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:KILL": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x02\x00\x00\xff\xff\xff\x80\x00\x00\x00\x00\x00\x00\x03\x03\x00\x00\x01\xfd\xff\xff\xff\x80\x00\x00\x00\x00\x00\x00\x03\x03\x00\x00\x01\xfd\x00\x00\x00\x02\x00\x00\x00\x00\x07\x80',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:MgmtTutorial": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x02\x00\x00\x00\x00\x01\x11\x00\x00\x00\x81\x00\x00\x03_\x00\x00\x02z\x00\x00\x01\x11\x00\x00\x00\x81\x00\x00\x03_\x00\x00\x02z\x00\x00\x00\x02\x00\x00\x00\x00\x07\x80',
+                "hdf5_load_directory": "/home/molecules/artiq-master/results/2019-07-26/14"
+            },
+            "repo:MgmtTutorial1": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x02\x00\x00\x00\x00\x002\x00\x00\x00\x11\x00\x00\x03\xb5\x00\x00\x02\x0e\x00\x00\x002\x00\x00\x00\x11\x00\x00\x03\xb5\x00\x00\x02\x0e\x00\x00\x00\x02\x00\x00\x00\x00\x07\x80',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:Molecules/EXPERIMENT_1": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x18\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x14\x00\x00\x02\xa5\x00\x00\x01U\x00\x00\x00\x00\x02\x00\x00\x00\x07\x80',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:Molecules/EXPERIMENT_1_TEST": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14\x00\x00\x02\xa5\x00\x00\x01U\x00\x00\x00\x00\x00\x00\x00\x14\x00\x00\x02\xa5\x00\x00\x01U\x00\x00\x00\x00\x00\x00\x00\x00\x07\x80',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:Molecules/Raster_Target": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14\x00\x00\x02\xa5\x00\x00\x01U\x00\x00\x00\x00\x00\x00\x00\x14\x00\x00\x02\xa5\x00\x00\x01U\x00\x00\x00\x00\x00\x00\x00\x00\x07\x80',
+                "hdf5_load_directory": "/home/molecules"
+            },
+            "repo:Old_Stuff/ABLATION_TEST": {
+                "args": {
+                    "expanded": [],
+                    "scroll": 0
+                },
+                "geometry": b'\x01\xd9\xd0\xcb\x00\x02\x00\x00\xff\xff\xfe\x16\x00\x00\x00\x00\x00\x00\x01\x99\x00\x00\x01\xfd\xff\xff\xfe\x16\x00\x00\x00\x00\x00\x00\x01\x99\x00\x00\x01\xfd\x00\x00\x00\x00\x00\x00\x00\x00\x07\x80',
+                "hdf5_load_directory": "/home/molecules"
+            }
+        },
+        "open_docks": {"repo:Molecules/Raster_Target", "repo:Molecules/EXPERIMENT_1_TEST", "repo:Old_Stuff/ABLATION_TEST", "repo:Molecules/EXPERIMENT_1"},
+        "options": {
+            "repo:ABLATION_TEST": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:Aluminum spectroscopy (simulation)": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:ArgumentsDemo": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:CreateCodeApplet": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:DAQ": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:DAQ1": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:DAQ2": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:EXPERIMENT_1": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:EXPERIMENT_1_TEST": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:Histograms demo": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:KILL": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:MgmtTutorial": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:MgmtTutorial1": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:Molecules/EXPERIMENT_1": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:Molecules/EXPERIMENT_1_TEST": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:Molecules/Raster_Target": {
+                "log_level": 30,
+                "repo_rev": null
+            },
+            "repo:Old_Stuff/ABLATION_TEST": {
+                "log_level": 30,
+                "repo_rev": null
+            }
+        },
+        "scheduling": {
+            "repo:ABLATION_TEST": {
+                "due_date": 1548921600.0,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:Aluminum spectroscopy (simulation)": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:ArgumentsDemo": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:CreateCodeApplet": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:DAQ": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:DAQ1": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:DAQ2": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:EXPERIMENT_1": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:EXPERIMENT_1_TEST": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:Histograms demo": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:KILL": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:MgmtTutorial": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:MgmtTutorial1": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:Molecules/EXPERIMENT_1": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:Molecules/EXPERIMENT_1_TEST": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:Molecules/Raster_Target": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            },
+            "repo:Old_Stuff/ABLATION_TEST": {
+                "due_date": null,
+                "flush": false,
+                "pipeline_name": "main",
+                "priority": 0
+            }
+        }
+    },
+    "ExplorerDock": {"current_directory": ""},
+    "LogDockManager": {"log0": {
+        "freetext_filter": "",
+        "header": b'\x00\x00\x00\xff\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x06\xbd\x00\x00\x00\x02\x01\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00d\xff\xff\xff\xff\x00\x00\x00\x81\x00\x00\x00\x00\x00\x00\x00\x02\x00\x00\x01\x06\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x05\xb7\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x03\xe8\x00\x00\x00\x00d',
+        "min_level_idx": 1
+    }},
+    "MainWindow": {
+        "geometry": b'\x01\xd9\xd0\xcb\x00\x02\x00\x00\x00\x00\x00C\x00\x00\x00\x1b\x00\x00\x07\x7f\x00\x00\x047\x00\x00\x00\xa5\x00\x00\x009\x00\x00\x07B\x00\x00\x03\xf6\x00\x00\x00\x00\x02\x00\x00\x00\x07\x80',
+        "state": b"\x00\x00\x00\xff\x00\x00\x00\x00\xfd\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x03\x10\x00\x00\x04\x01\xfc\x02\x00\x00\x00\x02\xfc\x00\x00\x00\x00\x00\x00\x01\xf8\x00\x00\x00r\x01\x00\x00\x1c\xfa\x00\x00\x00\x00\x01\x00\x00\x00\x04\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x000\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00\xb4\x00\xff\xff\xff\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x003\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00\xb4\x00\xff\xff\xff\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x004\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00\xb4\x00\xff\xff\xff\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x006\x02\x00\x00\x04'\x00\x00\x01\xfc\x00\x00\x03\x10\x00\x00\x00\xe2\xfc\x00\x00\x01\xfe\x00\x00\x02\x03\x00\x00\x00r\x01\x00\x00\x1c\xfa\x00\x00\x00\x00\x01\x00\x00\x00\x02\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x002\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00\xb4\x00\xff\xff\xff\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x005\x01\x00\x00\x00\x00\x00\x00\x03\x10\x00\x00\x00\xb4\x00\xff\xff\xff\x00\x00\x00\x01\x00\x00\x02\x08\x00\x00\x04\x01\xfc\x02\x00\x00\x00\x07\xfb\x00\x00\x00\x10\x00S\x00c\x00h\x00e\x00d\x00u\x00l\x00e\x01\x00\x00\x00\x00\x00\x00\x00\xd2\x00\x00\x00Y\x00\xff\xff\xff\xfc\x00\x00\x00\xd8\x00\x00\x03)\x00\x00\x01S\x01\x00\x00\x1c\xfa\x00\x00\x00\x07\x02\x00\x00\x00\x08\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x001\x03\x00\x00\x0f\x81\x00\x00\x033\x00\x00\x03l\x00\x00\x00\xd0\xfb\x00\x00\x00\x10\x00E\x00x\x00p\x00l\x00o\x00r\x00e\x00r\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00\xa1\x00\xff\xff\xff\xfb\x00\x00\x00\x12\x00S\x00h\x00o\x00r\x00t\x00c\x00u\x00t\x00s\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x016\x00\xff\xff\xff\xfb\x00\x00\x00\x06\x00T\x00T\x00L\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00Y\x00\xff\xff\xff\xfb\x00\x00\x00\x06\x00D\x00D\x00S\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00\x13\x00\xff\xff\xff\xfb\x00\x00\x00\x06\x00D\x00A\x00C\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00Y\x00\xff\xff\xff\xfb\x00\x00\x00\x10\x00D\x00a\x00t\x00a\x00s\x00e\x00t\x00s\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00\x8a\x00\xff\xff\xff\xfb\x00\x00\x00\x0e\x00A\x00p\x00p\x00l\x00e\x00t\x00s\x01\x00\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00Y\x00\xff\xff\xff\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x008\x03\x00\x00\n\xf2\x00\x00\x00\x0e\x00\x00\x03\x10\x00\x00\x01\xea\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x001\x03\x00\x00\x0f>\x00\x00\x01C\x00\x00\x01\xc0\x00\x00\x01~\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x009\x02\x00\x00\x08T\x00\x00\x01\xaa\x00\x00\x01h\x00\x00\x00\xaa\xfb\x00\x00\x00\x10\x00a\x00p\x00p\x00l\x00e\x00t\x001\x000\x02\x00\x00\x00C\x00\x00\x00\x1b\x00\x00\x01h\x00\x00\x00\xaa\xfb\x00\x00\x00\x0e\x00a\x00p\x00p\x00l\x00e\x00t\x007\x03\x00\x00\x07\xa7\x00\x00\x00\x13\x00\x00\x03\n\x00\x00\x01\xda\x00\x00\x00\x03\x00\x00\x07=\x00\x00\x00\xc9\xfc\x01\x00\x00\x00\x01\xfb\x00\x00\x00\x08\x00l\x00o\x00g\x000\x03\x00\x00\x07\x94\x00\x00\x02\xf9\x00\x00\x06\xe1\x00\x00\x01,\x00\x00\x02\x19\x00\x00\x04\x01\x00\x00\x00\x04\x00\x00\x00\x04\x00\x00\x00\x08\x00\x00\x00\x08\xfc\x00\x00\x00\x00"
+    },
+    "ScheduleDock": b'\x00\x00\x00\xff\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x07\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04z\x00\x00\x00\x08\x00\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00d\xff\xff\xff\xff\x00\x00\x00\x84\x00\x00\x00\x00\x00\x00\x00\x08\x00\x00\x00?\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00l\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x90\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x009\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x90\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x01\x0e\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\xb4\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\xb4\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x03\xe8\x00\x00\x00\x00\x00',
+    "ShortcutsDock": {
+        0: "",
+        1: "",
+        2: "",
+        3: "",
+        4: "",
+        5: "",
+        6: "",
+        7: "",
+        8: "",
+        9: "",
+        10: "",
+        11: ""
+    }
+}

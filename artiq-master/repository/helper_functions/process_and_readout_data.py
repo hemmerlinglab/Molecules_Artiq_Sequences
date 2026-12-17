@@ -182,9 +182,10 @@ def average_data(self, i_avg):
     # Integrate signals for display purposes
     ##########################################
     
-    integrate_time_trace(self, 'absorption', channel = 0, tstart = self.slice_min, tstop = self.slice_max)
+    integrate_time_trace(self, 'absorption', channel = 0, tstart = self.incell_ch0_int_min, tstop = self.incell_ch0_int_max)
     integrate_time_trace(self, 'fire_check', channel = 1, tstart = 5.0, tstop = 7.0)
-    integrate_time_trace(self, 'pmt',        channel = 2, tstart = self.pmt_slice_min, tstop = self.pmt_slice_max)
+    integrate_time_trace(self, 'pmt_MOT',    channel = 2, tstart = self.pmt_ch2_int_min, tstop = self.pmt_ch2_int_max)
+    integrate_time_trace(self, 'pmt_IM',     channel = 6, tstart = self.pmt_ch6_int_min, tstop = self.pmt_ch6_int_max)
     integrate_time_trace(self, 'sat_spec',   channel = 7, tstart = 0.0, tstop = 30.0)
 
     return
@@ -240,10 +241,11 @@ def update_data_sets(self, counter, n):
 
         # spectra = sums over time traces
 
-        self.mutate_dataset('in_cell_spectrum',    n,       self.smp_data_avg['absorption'])
-        self.mutate_dataset('pmt_spectrum',        n,       self.smp_data_avg['pmt'])    
-        self.mutate_dataset('sat_spectrum',        n,       self.smp_data_avg['sat_spec'])    
-        self.mutate_dataset('yag_spectrum',        n,       self.smp_data_avg['fire_check'])    
+        self.mutate_dataset('in_cell_spectrum', n, self.smp_data_avg['absorption'])
+        self.mutate_dataset('pmt_MOT_spectrum', n, self.smp_data_avg['pmt_MOT'])    
+        self.mutate_dataset('pmt_IM_spectrum',  n, self.smp_data_avg['pmt_IM'])
+        self.mutate_dataset('sat_spectrum',     n, self.smp_data_avg['sat_spec'])    
+        self.mutate_dataset('yag_spectrum',     n, self.smp_data_avg['fire_check'])    
 
 
     return
