@@ -189,6 +189,8 @@ def load_parameters_slowing_laser(self):
     my_setattr(self, 'slowing_vel_low', NumberValue(default =   0.0, unit='m/s', min = 0.0, max = 1000.0, scale=1,ndecimals=3,step=1), group = _group)
     
     my_setattr(self, 'velocity', NumberValue(default =   0.0, unit='m/s', min = 0.0, max = 1000.0, scale=1,ndecimals=3,step=1), group = _group)
+    
+    my_setattr(self, 'bk4053_dc_voltage_level', NumberValue(default = 0.0, unit='V', min = 0.0, max = 1.0, scale=1, ndecimals=3,step=1), group = _group)
 
     return
 
@@ -200,9 +202,9 @@ def load_parameters_lasers(self):
 
     _group = "Laser offsets"
 
-    my_setattr(self, 'offset_laser_Davos',      NumberValue(default=375.763150,unit='THz',scale=1,ndecimals=6,step=.000001), group = _group)
-    my_setattr(self, 'offset_laser_Hodor',      NumberValue(default=375.763290,unit='THz',scale=1,ndecimals=6,step=.000001), group = _group)
-    my_setattr(self, 'offset_laser_Daenerys',   NumberValue(default=286.86,unit='THz',scale=1,ndecimals=6,step=.000001), group = _group)
+    my_setattr(self, 'offset_laser_Davos',      NumberValue(default=371.778571,unit='THz',scale=1,ndecimals=6,step=.000001), group = _group)
+    my_setattr(self, 'offset_laser_Hodor',      NumberValue(default=393.654034,unit='THz',scale=1,ndecimals=6,step=.000001), group = _group)
+    my_setattr(self, 'offset_laser_Daenerys',   NumberValue(default=286.860000,unit='THz',scale=1,ndecimals=6,step=.000001), group = _group)
 
     return
 
@@ -213,9 +215,6 @@ def load_parameters_scanning(self):
     # get all parameters
     #list_of_parameters = [x['par'] for x in self.config_dict if x['scannable']]
     list_of_parameters = get_scannable_parameters()
-
-    # offset of lasers
-    my_setattr(self, 'scanning_laser', EnumerationValue(['Davos', 'Hodor', 'Daenerys'],default='Hodor'), group = _group)
 
     my_setattr(self, 'min_scan_value', NumberValue(default=100,unit='',scale=1,ndecimals=3,step=.001), group = _group)
     my_setattr(self, 'max_scan_value', NumberValue(default=200,unit='',scale=1,ndecimals=3,step=.001), group = _group)
@@ -256,9 +255,6 @@ def load_parameters(self, raster_scan = False):
         load_parameters_scanning(self)
 
     else:        
-
-        # offset of lasers
-        my_setattr(self, 'scanning_laser',          EnumerationValue(['Davos', 'Hodor', 'Daenerys'],default='Hodor'))
 
         my_setattr(self, 'min_scan_value', NumberValue(default=1,unit='',scale=1,ndecimals=3,step=.001))
         my_setattr(self, 'max_scan_value', NumberValue(default=2,unit='',scale=1,ndecimals=3,step=.001))

@@ -83,6 +83,8 @@ class BK4053:
 
     def set_dc_output(self, channel, voltage, load = 'HZ'):
         
+        print('Switching DC output of channel {} to {} with {} load'.format(channel, voltage, load))
+        
         self.set_load(channel, load)
         
         self.send('C{0}:BSWV WVTP,DC,OFST,{1}'.format(channel, voltage))

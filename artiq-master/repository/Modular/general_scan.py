@@ -4,15 +4,15 @@ from artiq.experiment import *
 import os
 import sys
 import time
+
 sys.path.append("/home/molecules/software/Molecules_Artiq_Sequences/artiq-master/repository/helper_functions")
 
 import numpy as np
+
 from my_build_functions   import my_build
 from my_prepare_functions import my_prepare
 from my_analyze_functions import my_analyze
 from my_run_functions     import my_run
-
-
 from my_build_functions   import my_setattr
 
 ###################################################################################
@@ -27,7 +27,6 @@ class General_Scan(EnvExperiment):
     def build(self):
 
         my_build(self, which_instruments = ['spectrum_analyzer', 'BK4053'])#, 'frequency_comb']) #, 'scope_transfer_cavity'])
-        #my_build(self, which_instruments = ['frequency_comb'])
         self.sequence_filename = os.path.abspath(__file__)
 
         return

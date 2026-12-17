@@ -78,20 +78,6 @@ def prepare_initial_instruments(self):
         self.microwave.freq(self.microwave_frequency * 1e6)
     
     #####################################
-    # Set initial laser frequencies
-    #####################################
-    
-    # init scanning laser
-    if self.scanning_laser   == 'Daenerys':
-        hlp_frequency_offset = self.offset_laser_Daenerys
-    elif self.scanning_laser == 'Hodor':
-        hlp_frequency_offset = self.offset_laser_Hodor
-    elif self.scanning_laser == 'Davos':
-        hlp_frequency_offset = self.offset_laser_Davos
-
-    #set_single_laser(self.scanning_laser, hlp_frequency_offset, do_switch = True, wait_time = self.relock_wait_time)
-
-    #####################################
     # Prepare BK4053
     #####################################
  
@@ -131,13 +117,14 @@ def prepare_bk4053(self):
 
     self.bk4053.off(channel = channel)
     
-    self.bk4053.set_dc_output(channel = channel, voltage = .900, load = '50')
+    voltage = 0.800
+    self.bk4053.set_dc_output(channel = channel, voltage = voltage, load = '50')
    
     return
 
 
 #######################################################################################################
-# Prpare Siglent AWG
+# Prepare Siglent AWG
 #######################################################################################################
 
 def prepare_awg(self):
@@ -276,17 +263,6 @@ def reset_instruments(self):
     # Reset laser frequencies
     #####################################
     
-    # init scanning laser
-    if self.scanning_laser   == 'Daenerys':
-        hlp_frequency_offset = self.offset_laser_Daenerys
-    elif self.scanning_laser == 'Hodor':
-        hlp_frequency_offset = self.offset_laser_Hodor
-    elif self.scanning_laser == 'Davos':
-        hlp_frequency_offset = self.offset_laser_Davos
-
-    # set laser back to initial point
-    #set_single_laser(self.scanning_laser, hlp_frequency_offset, wait_time = self.lock_wait_time)
-
     # switch off Helium flow
     set_helium_flow(0.0, wait_time = 0.0)
 

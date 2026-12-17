@@ -23,6 +23,7 @@ def get_scannable_parameters():
              'velocity',
              'slowing_laser_duration',
              'slowing_laser_start_time',
+             'bk4053_dc_voltage_level',
             ]
 
     return SCANNABLE_PARAMETERS
@@ -411,6 +412,32 @@ def _scan_slowing_laser_start_time(self, val, scan_values, scan_check = False):
         return 1
 
     return
+
+
+#######################################################################
+# Scan AOM amp input voltage level
+########################################################################
+
+def _scan_bk4053_dc_voltage_level(self, val, scan_values, scan_check = False):
+
+    if scan_check:
+
+        # check if the scan range is within the limits
+
+        return (limit_check(self.scanning_parameter, scan_values, [0, 0.9])) # in ms
+    
+    else:
+
+        # add specific code for parameter change here, including any necessary wait times
+        
+        channel = 2
+        self.bk4053.set_dc_output(channel = channel, voltage = val, load = '50')
+        time.sleep(0.25)
+
+        return 1
+
+    return
+
 
 
 

@@ -120,14 +120,6 @@ def prepare_datasets(self):
 
             self.channels_avg[c][i] = np.array([0] * len(self.time_interval))
 
-    # scanning laser
-    if self.scanning_laser == 'Hodor':
-        self.which_scanning_laser = 2
-    elif self.scanning_laser == 'Davos':
-        self.which_scanning_laser = 1
-    elif self.scanning_laser == 'Daenerys':
-        self.which_scanning_laser = 3
-
     # parameters for comb
     my_set_dataset(self, 'frequency_comb_frep',  ([0] * self.no_of_averages * self.setpoint_count))
     my_set_dataset(self, 'EOM_frequency',        ([0] * self.no_of_averages * self.setpoint_count))
