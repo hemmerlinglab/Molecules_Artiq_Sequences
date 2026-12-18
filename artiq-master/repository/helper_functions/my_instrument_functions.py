@@ -117,7 +117,7 @@ def prepare_bk4053(self):
 
     self.bk4053.off(channel = channel)
     
-    voltage = 0.800
+    voltage = 0.000
     self.bk4053.set_dc_output(channel = channel, voltage = voltage, load = '50')
    
     return
@@ -416,14 +416,20 @@ def get_wavemeter_readings(mode = 'wavemeter_lock'):
 
 #######################################################################################################
 
-def set_single_laser(which_laser, frequency, do_switch = False, wait_time = None):
+def set_single_laser(self, which_laser, frequency, do_switch = False, wait_time = None):
 
     if which_laser == 'Davos':
         channel = 1
+        self.current_abs_setpoint_davos = frequency
+
     elif which_laser == 'Hodor':
         channel = 2
+        self.current_abs_setpoint_hodor = frequency
+
     elif which_laser == 'Daenerys':
         channel = 3
+        self.current_abs_setpoint_daenerys = frequency
+
     else:
         print('Error: No laser to set or scan')
         asd

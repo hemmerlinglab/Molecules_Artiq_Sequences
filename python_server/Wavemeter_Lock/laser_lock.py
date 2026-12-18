@@ -40,7 +40,6 @@ def run_setpoint_server(q_arr, sock):
                     "wait_time"      : int(data[3])
             }
 
-
             q_arr.put(data)
 
         finally:
@@ -138,8 +137,8 @@ def run_pid(q_arr, ser, wlm, pid_arr, current_channel, init_setpoints, opts):
                 send_arduino_control(ser[opts['pids'][c]['arduino_no']], 0, opts['pids'][c]['DAC_chan'], max_output = opts['pids'][c]['DAC_max_output'])
                 
                 # activate PID of new channel
-                #pid_arr[current_channel].set_auto_mode(True, last_output = last_output[current_channel])
-                pid_arr[current_channel].set_auto_mode(True, last_output = 0)
+                pid_arr[current_channel].set_auto_mode(True, last_output = last_output[current_channel])
+                #pid_arr[current_channel].set_auto_mode(True, last_output = 0)
 
                 pid_arr[current_channel].setpoint = float(get_wavemeter_frequency(wlm))
 
@@ -151,7 +150,6 @@ def run_pid(q_arr, ser, wlm, pid_arr, current_channel, init_setpoints, opts):
                  print()
                  print('New setpoint ... ' + str(setpoints))
                  print([pid_arr[c](act_values) for c in pid_arr.keys()])
-
     
         except queue.Empty:            
             pass

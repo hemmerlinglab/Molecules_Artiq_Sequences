@@ -70,6 +70,15 @@ class General_Scan(EnvExperiment):
             print('Configuration not defined.')
             asd
         
+
+        # Push Davos back into place
+
+        hlp_wait_time = self.relock_wait_time
+
+        set_single_laser('Davos', self.offset_laser_Davos, do_switch = True, wait_time = hlp_wait_time)
+        
+        set_single_laser('Hodor', self.current_abs_setpoint_hodor, do_switch = True, wait_time = hlp_wait_time)
+
         return
 
 

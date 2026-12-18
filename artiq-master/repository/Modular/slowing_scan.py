@@ -81,6 +81,8 @@ class Slowing_Scan(EnvExperiment):
             print('Configuration not defined.')
             asd
         
+         
+
         return
 
 
