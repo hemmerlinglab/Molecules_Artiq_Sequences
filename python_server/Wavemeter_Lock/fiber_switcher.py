@@ -23,12 +23,19 @@ class Fiber():
     
         # Serial config
         
-        self.bps = 115200 # bits per second (baud rate)
-        self.dbs = 8 # data bits per baud
-        self.sbs = 1 # stop bits
-        self.term = b'\r' # terminator
-        self.port = port # serial com port for motor
-        self.ser = serial.Serial(self.port,baudrate=self.bps,timeout=1.0,parity=serial.PARITY_NONE,stopbits = serial.STOPBITS_ONE,bytesize=serial.EIGHTBITS)
+        self.bps    = 115200 # bits per second (baud rate)
+        self.dbs    = 8 # data bits per baud
+        self.sbs    = 1 # stop bits
+        self.term   = b'\r' # terminator
+        self.port   = port # serial com port for motor
+        self.ser    = serial.Serial(
+                            self.port,
+                            baudrate = self.bps,
+                            timeout  = 1.0,
+                            parity   = serial.PARITY_NONE,
+                            stopbits = serial.STOPBITS_ONE,
+                            bytesize = serial.EIGHTBITS
+                            )
         
         self.cycling = False
 

@@ -1,6 +1,5 @@
 import socket
 
-
 #############################################################
 # Socket Helpers
 #############################################################
@@ -31,6 +30,7 @@ def create_socket(ip, port, type = 'listen'):
 
     return sock
 
+#####################################################
 
 def bind_socket(ip, port):
 
@@ -40,6 +40,8 @@ def bind_socket(ip, port):
 
     return sock
 
+
+#####################################################
 
 def connect_and_send_socket(ip, port, msg):
 

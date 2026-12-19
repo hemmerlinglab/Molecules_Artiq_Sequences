@@ -48,8 +48,7 @@ def send_arduino_control(ser, control, channel, max_output = 4095.0):
     #print(control)
     # channel = which arduino DAC channel
 
-    mystr = '{:05d}'.format(int(max_output/20.0 * control + max_output/2.0)*10 + channel
-).encode('utf-8')
+    mystr = '{:05d}'.format(int(max_output/20.0 * control + max_output/2.0)*10 + channel).encode('utf-8')
     
     ser.write(mystr) # converts from unicode to bytes        
 
