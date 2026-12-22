@@ -2,10 +2,11 @@ import sys
 
 from qt_compat import QApplication, QMainWindow, QWidget, QVBoxLayout
 
-from modules.fiber_switcher_gui import Fiber_Switcher_GUI
 
 # simulators
 from modules.fiber_switcher_gui import Fiber_Switcher_GUI
+
+from modules.pid_gui import PID_GUI
 
 class MainGUI(QMainWindow):
 
@@ -36,6 +37,7 @@ class MainGUI(QMainWindow):
         ###########################
 
         self.add_gui(Fiber_Switcher_GUI, 'fiber_switcher', 'Fiber Switcher')
+        self.add_gui(PID_GUI, 'pid0', 'PID 0')
 
         return
 

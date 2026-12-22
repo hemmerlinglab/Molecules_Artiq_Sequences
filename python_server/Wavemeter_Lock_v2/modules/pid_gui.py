@@ -1,0 +1,269 @@
+
+import sys
+import time
+import numpy as np
+import pyqtgraph as pg
+
+from PySide6.QtWidgets import (
+    QApplication,
+    QWidget,
+    QVBoxLayout,
+    QHBoxLayout,
+    QGridLayout,
+    QLabel,
+    QLineEdit,
+    QPushButton,
+    QGroupBox,
+)
+
+from PySide6.QtCore import QTimer
+from PySide6.QtGui import QDoubleValidator
+
+
+class PID_GUI(QWidget):
+
+    def __init__(self, gui_id, title, simulator = False):
+
+        super().__init__()
+
+        self.gui_id = gui_id
+        self.setWindowTitle(title)
+        self.resize(850, 550)
+
+        # PID parameters
+        self.setpoint = 0.0
+        self.P = 1.0
+        self.I = 0.0
+
+        # Plot data
+        self.time_data = []
+        self.output_data = []
+
+        self.start_time = time.monotonic()
+
+        self.max_points = 500
+
+        self.running = False
+
+        self.create_gui()
+
+        # Update timer
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.update_plot)
+        self.timer.start(50)  # 20 Hz
+
+    # --------------------------------------------------
+    # GUI construction
+    # --------------------------------------------------
+
+    def create_gui(self):
+
+        main_layout = QVBoxLayout(self)
+
+        # ----------------------------------------------
+        # PID settings
+        # ----------------------------------------------
+
+        settings_group = QGroupBox("PID Settings")
+        settings_layout = QGridLayout()
+
+        validator = QDoubleValidator()
+
+        # Setpoint
+        settings_layout.addWidget(QLabel("Setpoint:"), 0, 0)
+
+        self.setpoint_input = QLineEdit("0.0")
+        self.setpoint_input.setValidator(validator)
+        settings_layout.addWidget(self.setpoint_input, 0, 1)
+
+        # Proportional gain
+        settings_layout.addWidget(QLabel("P Gain:"), 1, 0)
+
+        self.p_input = QLineEdit("1.0")
+        self.p_input.setValidator(validator)
+        settings_layout.addWidget(self.p_input, 1, 1)
+
+        # Integral gain
+        settings_layout.addWidget(QLabel("I Gain:"), 2, 0)
+
+        self.i_input = QLineEdit("0.0")
+        self.i_input.setValidator(validator)
+        settings_layout.addWidget(self.i_input, 2, 1)
+
+        # Apply button
+        self.apply_button = QPushButton("Apply Settings")
+        self.apply_button.clicked.connect(self.apply_settings)
+
+        settings_layout.addWidget(self.apply_button, 3, 0, 1, 2)
+
+        settings_group.setLayout(settings_layout)
+
+        main_layout.addWidget(settings_group)
+
+        # ----------------------------------------------
+        # Output display
+        # ----------------------------------------------
+
+        output_layout = QHBoxLayout()
+
+        output_layout.addWidget(QLabel("PID Output:"))
+
+        self.output_display = QLineEdit("0.000")
+        self.output_display.setReadOnly(True)
+        self.output_display.setStyleSheet(
+            "font-size: 22px; font-weight: bold;"
+        )
+
+        output_layout.addWidget(self.output_display)
+
+        main_layout.addLayout(output_layout)
+
+        # ----------------------------------------------
+        # Plot
+        # ----------------------------------------------
+
+        self.plot = pg.PlotWidget()
+
+        self.plot.setBackground("w")
+        self.plot.setTitle("PID Output", color="k", size="14pt")
+
+        self.plot.setLabel("left", "Output")
+        self.plot.setLabel("bottom", "Time", units="s")
+
+        self.plot.showGrid(x=True, y=True, alpha=0.3)
+
+        self.plot_curve = self.plot.plot(
+            pen=pg.mkPen(color="b", width=2)
+        )
+
+        main_layout.addWidget(self.plot)
+
+        # ----------------------------------------------
+        # Start / Stop buttons
+        # ----------------------------------------------
+
+        button_layout = QHBoxLayout()
+
+        self.start_button = QPushButton("Start")
+        self.stop_button = QPushButton("Stop")
+
+        self.start_button.clicked.connect(self.start)
+        self.stop_button.clicked.connect(self.stop)
+
+        button_layout.addWidget(self.start_button)
+        button_layout.addWidget(self.stop_button)
+
+        main_layout.addLayout(button_layout)
+
+    # --------------------------------------------------
+    # Apply PID settings
+    # --------------------------------------------------
+
+    def apply_settings(self):
+
+        self.setpoint = float(self.setpoint_input.text())
+        self.P = float(self.p_input.text())
+        self.I = float(self.i_input.text())
+
+        print("PID settings updated:")
+        print("Setpoint:", self.setpoint)
+        print("P:", self.P)
+        print("I:", self.I)
+
+#        def apply_settings(self):
+#
+#    self.setpoint = float(self.setpoint_input.text())
+#    self.P = float(self.p_input.text())
+#    self.I = float(self.i_input.text())
+#
+#    self.pid_controller.set_setpoint(self.setpoint)
+#    self.pid_controller.set_kp(self.P)
+#    self.pid_controller.set_ki(self.I)
+
+    # --------------------------------------------------
+    # Start / Stop
+    # --------------------------------------------------
+
+    def start(self):
+
+        self.running = True
+
+    def stop(self):
+
+        self.running = False
+
+    # --------------------------------------------------
+    # Get PID output
+    # --------------------------------------------------
+
+    def get_output(self):
+
+        # Replace this function with your actual PID
+        # controller output.
+        # replace with  return self.pid_controller.output
+
+        t = time.monotonic() - self.start_time
+
+        output = (
+            self.setpoint
+            + self.P * np.sin(t)
+            + self.I * np.cos(t * 0.5)
+        )
+
+        return output
+
+    # --------------------------------------------------
+    # Update GUI and plot
+    # --------------------------------------------------
+
+    def update_plot(self):
+
+        if not self.running:
+            return
+
+        # Get current output
+        output = self.get_output()
+
+        # Update numerical display
+        self.output_display.setText(f"{output:.3f}")
+
+        # Store data
+        t = time.monotonic() - self.start_time
+
+        self.time_data.append(t)
+        self.output_data.append(output)
+
+        # Limit stored data
+        if len(self.time_data) > self.max_points:
+
+            self.time_data.pop(0)
+            self.output_data.pop(0)
+
+        # Update graph
+        self.plot_curve.setData(
+            self.time_data,
+            self.output_data
+        )
+
+        # Scroll graph
+        if self.time_data:
+            self.plot.setXRange(
+                max(0, t - 10),
+                t,
+                padding=0
+            )
+
+
+# ------------------------------------------------------
+# Run application
+# ------------------------------------------------------
+
+if __name__ == "__main__":
+
+    app = QApplication(sys.argv)
+
+    window = PIDWidget()
+    window.show()
+
+    sys.exit(app.exec())
+
