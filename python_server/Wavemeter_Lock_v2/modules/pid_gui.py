@@ -25,6 +25,7 @@ class PID_GUI(QWidget):
         super().__init__()
 
         self.gui_id = gui_id
+        self.title  = title
         self.setWindowTitle(title)
         self.resize(850, 550)
 
@@ -57,6 +58,8 @@ class PID_GUI(QWidget):
     def create_gui(self):
 
         main_layout = QVBoxLayout(self)
+        
+        main_layout.addWidget(QLabel(self.title))
 
         # ----------------------------------------------
         # PID settings

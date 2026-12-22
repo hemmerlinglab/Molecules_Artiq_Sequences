@@ -38,6 +38,7 @@ class MainGUI(QMainWindow):
 
         self.add_gui(Fiber_Switcher_GUI, 'fiber_switcher', 'Fiber Switcher')
         self.add_gui(PID_GUI, 'pid0', 'PID 0')
+        self.add_gui(PID_GUI, 'pid1', 'PID 1')
 
         return
 
