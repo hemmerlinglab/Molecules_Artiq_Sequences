@@ -6,12 +6,17 @@ try:
         QWidget,
         QHBoxLayout,
         QVBoxLayout,
+        QGridLayout,
         QLabel,
+        QLineEdit,
         QPushButton,
         QGroupBox,
         QRadioButton,
         QButtonGroup
     )
+
+    from PyQt6.QtCore import QTimer
+    from PyQt6.QtGui import QDoubleValidator
 
     QT_VERSION = 6
 
@@ -23,6 +28,8 @@ except ImportError:
         QWidget,
         QHBoxLayout,
         QVBoxLayout,
+        QGridLayout,
+        QLineEdit,
         QLabel,
         QPushButton,
         QGroupBox,
@@ -30,7 +37,9 @@ except ImportError:
         QButtonGroup
     )
 
-    QT_VERSION = 5
+    from PyQt5.QtCore import QTimer
+    from PyQt5.QtGui import QDoubleValidator
 
+    QT_VERSION = 5
 
 

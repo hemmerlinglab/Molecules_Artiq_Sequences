@@ -4,7 +4,7 @@ import time
 import numpy as np
 import pyqtgraph as pg
 
-from PySide6.QtWidgets import (
+from qt_compat import (
     QApplication,
     QWidget,
     QVBoxLayout,
@@ -14,11 +14,9 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QPushButton,
     QGroupBox,
+    QTimer,
+    QDoubleValidator
 )
-
-from PySide6.QtCore import QTimer
-from PySide6.QtGui import QDoubleValidator
-
 
 class PID_GUI(QWidget):
 
