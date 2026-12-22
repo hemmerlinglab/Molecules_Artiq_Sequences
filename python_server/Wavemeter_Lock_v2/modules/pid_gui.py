@@ -119,24 +119,61 @@ class PID_GUI(QWidget):
 
         main_layout.addLayout(output_layout)
 
+        ## ----------------------------------------------
+        ## Plot
+        ## ----------------------------------------------
+
+        #self.plot = pg.PlotWidget()
+
+        #self.plot.setBackground("w")
+        #self.plot.setTitle("PID Output", color="k", size="14pt")
+
+        #self.plot.setLabel("left", "Output")
+        #self.plot.setLabel("bottom", "Time", units="s")
+
+        #self.plot.showGrid(x=True, y=True, alpha=0.3)
+
+        #self.plot_curve = self.plot.plot(
+        #    pen=pg.mkPen(color="b", width=2)
+        #)
+
+        #main_layout.addWidget(self.plot)
+
         # ----------------------------------------------
         # Plot
         # ----------------------------------------------
-
+        
         self.plot = pg.PlotWidget()
-
+        
         self.plot.setBackground("w")
-        self.plot.setTitle("PID Output", color="k", size="14pt")
-
-        self.plot.setLabel("left", "Output")
+        self.plot.setTitle("PID Response", color="k", size="14pt")
+        
+        self.plot.setLabel("left", "Value")
         self.plot.setLabel("bottom", "Time", units="s")
-
+        
         self.plot.showGrid(x=True, y=True, alpha=0.3)
-
-        self.plot_curve = self.plot.plot(
-            pen=pg.mkPen(color="b", width=2)
+        
+        # Current measured value (blue solid line)
+        self.current_curve = self.plot.plot(
+            pen=pg.mkPen(color="b", width=2),
+            name="Current Value"
         )
-
+        
+        # Setpoint (red dashed horizontal line)
+        self.setpoint_line = pg.InfiniteLine(
+            pos=self.setpoint,
+            angle=0,
+            pen=pg.mkPen(color="r", width=2, style=pg.QtCore.Qt.PenStyle.DashLine),
+            label="Setpoint",
+            labelOpts={
+                "position": 0.9,
+                "color": "r",
+                "fill": (255, 255, 255, 150)
+            }
+        )
+        
+        self.plot.addItem(self.setpoint_line)
+        
         main_layout.addWidget(self.plot)
 
         # ----------------------------------------------
@@ -165,7 +202,10 @@ class PID_GUI(QWidget):
         self.setpoint = float(self.setpoint_input.text())
         self.P = float(self.p_input.text())
         self.I = float(self.i_input.text())
-
+    
+        # Update setpoint line
+        self.setpoint_line.setValue(self.setpoint)
+    
         print("PID settings updated:")
         print("Setpoint:", self.setpoint)
         print("P:", self.P)
@@ -241,19 +281,20 @@ class PID_GUI(QWidget):
             self.output_data.pop(0)
 
         # Update graph
-        self.plot_curve.setData(
+        self.current_curve.setData(
             self.time_data,
             self.output_data
         )
-
+        
         # Scroll graph
         if self.time_data:
             self.plot.setXRange(
                 max(0, t - 10),
                 t,
                 padding=0
-            )
-
+        )
+        
+       
 
 # ------------------------------------------------------
 # Run application
@@ -263,7 +304,7 @@ if __name__ == "__main__":
 
     app = QApplication(sys.argv)
 
-    window = PIDWidget()
+    window = PID_GUI()
     window.show()
 
     sys.exit(app.exec())

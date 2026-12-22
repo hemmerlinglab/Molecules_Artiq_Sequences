@@ -20,11 +20,16 @@ class MainGUI(QMainWindow):
         self.guis = {}
         
         # Central widget
-        central_widget = QWidget()
-        self.setCentralWidget(central_widget)
+        self.central_widget = QWidget()
+        self.setCentralWidget(self.central_widget)
+
+        #self.central_widget.setStyleSheet(
+        #    "background-color: lightblue;"
+        #)
+        
 
         # Main vertical layout
-        self.main_layout = QVBoxLayout(central_widget)
+        self.main_layout = QVBoxLayout(self.central_widget)
        
         ###########################
         # Simulator mode
@@ -42,15 +47,17 @@ class MainGUI(QMainWindow):
 
         # layout
         
-        self.pid_layout = QHBoxLayout()
+        self.bottom_layout = QHBoxLayout()
 
         self.main_layout.addWidget(self.guis['fiber_switcher'])
 
         #self.main_layout.addWidget(self.pid_layout)
 
-        self.main_layout.addWidget(self.guis['pid0'])
+        self.bottom_layout.addWidget(self.guis['pid0'])
         
-        self.main_layout.addWidget(self.guis['pid1'])
+        self.bottom_layout.addWidget(self.guis['pid1'])
+
+        self.main_layout.addLayout(self.bottom_layout)
 
         return
 
