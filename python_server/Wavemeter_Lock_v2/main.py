@@ -1,6 +1,6 @@
 import sys
 
-from qt_compat import QApplication, QMainWindow, QWidget, QVBoxLayout
+from qt_compat import QApplication, QMainWindow, QWidget, QHBoxLayout, QVBoxLayout
 
 
 # simulators
@@ -40,6 +40,18 @@ class MainGUI(QMainWindow):
         self.add_gui(PID_GUI, 'pid0', 'PID 0')
         self.add_gui(PID_GUI, 'pid1', 'PID 1')
 
+        # layout
+        
+        self.pid_layout = QHBoxLayout()
+
+        self.main_layout.addWidget(self.guis['fiber_switcher'])
+
+        #self.main_layout.addWidget(self.pid_layout)
+
+        self.main_layout.addWidget(self.guis['pid0'])
+        
+        self.main_layout.addWidget(self.guis['pid1'])
+
         return
 
     #############################################################
@@ -50,7 +62,7 @@ class MainGUI(QMainWindow):
 
         self.guis[gui_id] = gui
 
-        self.main_layout.addWidget(gui)
+        #self.main_layout.addWidget(gui)
 
         return
     
