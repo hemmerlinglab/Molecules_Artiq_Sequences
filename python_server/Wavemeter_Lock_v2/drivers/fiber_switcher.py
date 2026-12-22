@@ -1,6 +1,4 @@
-import serial
 import time
-import wlm
 
 # Commands: (for query)
 #   ID?     Gets the switch's ID string
@@ -15,20 +13,71 @@ import wlm
 #   I1?     Gets the current output channel
 #   PK      Sets the switch to parking state
 
-class Fiber():
 
-    ################################
+############################################################################
+# Base Instrument: Fiber Switcher
+############################################################################
+
+class Base_Fiber_Switcher():
+
+    def __init__(self, address):
+        
+        self.address   = address
+        self.connected = False
+
+    def connect(self):
+        raise NotImplementedError
+
+    def disconnect(self):
+        raise NotImplementedError
+
+    def write(self, command):
+        raise NotImplementedError
+
+    def query(self, command):
+        raise NotImplementedError
+
+    def connection_error(self):
+        raise ConnectionError("Not connected")
     
-    def __init__(self,port):
+    ##########################################
+    # Device specific functions
+    ##########################################
+
+    def id(self):                   return self.query('ID?')
+
+    def get_output_channel(self):   return self.query('I1?')
     
+    def setchan(self,channel):      self.write('I1 ' + str(channel))
+    
+    def getchan(self):              return self.query('I1?')
+
+    def close(self):                self.setchan(1)
+
+
+############################################################################
+# Fiber Switcher
+############################################################################
+
+class Fiber_Switcher(Base_Fiber_Switcher):
+    
+    def connect(self, port):
+        
+        import serial
+        
+        self.connected = True
+
         # Serial config
+        
+        self.query_delay = 0.005
         
         self.bps    = 115200 # bits per second (baud rate)
         self.dbs    = 8 # data bits per baud
         self.sbs    = 1 # stop bits
         self.term   = b'\r' # terminator
         self.port   = port # serial com port for motor
-        self.ser    = serial.Serial(
+        
+        self.instr  = serial.Serial(
                             self.port,
                             baudrate = self.bps,
                             timeout  = 1.0,
@@ -36,32 +85,39 @@ class Fiber():
                             stopbits = serial.STOPBITS_ONE,
                             bytesize = serial.EIGHTBITS
                             )
-        
-        self.cycling = False
 
-  
+    ################################
+    
+    def disconnect(self):
+        self.instr.close()
+        self.connected = False
+
+    ################################
+    
+    def write(self, command):
+        
+        self.instr.write(command.encode('ascii') + self.term)
+        
+        time.sleep(self.query_delay)
+
     ################################
     
     def query(self, command):
     
-        if type(command) != 'str':
-            command = str(command)
+        command = str(command)
 
-        self.ser.write(command.encode('ascii')+self.term)
+        self.instr.write(command.encode('ascii') + self.term)
         
-        time.sleep(0.005)
+        time.sleep(self.query_delay)
 
-        if '?' in command:
-            res = self.listen()
-            return res
-
+        return self.listen()
 
     ################################
     
     def listen(self):
         
         try:
-            ret = self.ser.read(4).decode()
+            ret = self.instr.read(4).decode()
             listening = True
             while listening:
                 if '\r\n>' in ret:
@@ -71,66 +127,43 @@ class Fiber():
                     newret = self.ser.read(4).decode()
                     ret = ret + newret
         except:
-            print('you need new ears')
+            print('Issue with recv.')
 
 
-    ################################
+############################################################################
+# Simulated Fiber Switcher
+############################################################################
 
-    def id(self):
+class Fiber_Switcher_Simu(Base_Fiber_Switcher):
+    
+    def __init__(self, address="sim"):
+        super().__init__(address)
         
-        self.query('ID?')
+        self.channel = 1
+
+    def connect(self):
+        self.connected = True
         
-        return
-    
+        print('Simulated fiber switcher connected.')
 
-    ################################
+    def disconnect(self):
+        self.connected = False
 
-    def get_output_channel(self):
+    def write(self, command):
         
-        self.query('I1?')
+        if not self.connected: self.connection_error()
 
-        return
-    
+        if command.startswith("I1 "):
+            self.channel = int(command.split()[1])
+            print('Fiber switcher (simu) changing channel to {0}'.format(self.channel))
 
-    ################################
-    
-    def setchan(self,channel):
+    def query(self, command):
         
-        self.query('I1 '+str(channel))
+        if not self.connected: self.connection_error()
 
-        return
-
-    
-    ################################
-    
-    def getchan(self):
-    
-        res = self.query('I1?')
+        if command == "ID?":
+            return 'Fiber Switcher 1.0 (simu)'
         
-        return res
-
-    
-    ################################
-    
-    def cycle(self,channels):
-    
-        self.cycling = True
-        
-        print('Cycling {}'.format(channels))
-        
-        while self.cycling:
-            for chan in channels:
-                self.setchan(chan)
-                time.sleep(.5)
-
-
-    ################################
-    
-    def close(self):
-    
-        self.setchan(1)
-
-        return
 
 
 
