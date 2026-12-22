@@ -24,7 +24,6 @@ class MainGUI(QMainWindow):
 
         # Main vertical layout
         self.main_layout = QVBoxLayout(central_widget)
-
        
         ###########################
         # Simulator mode
@@ -32,14 +31,11 @@ class MainGUI(QMainWindow):
 
         self.simulator = True
         
+        ###########################
+        # Load GUIs
+        ###########################
 
-        # Load GUIs        
         self.add_gui(Fiber_Switcher_GUI, 'fiber_switcher', 'Fiber Switcher')
-
-        # Add GUIs vertically
-        #main_layout.addWidget(self.fiber_switcher_gui)
-
-        # ADD SIMULATION MODE
 
         return
 
