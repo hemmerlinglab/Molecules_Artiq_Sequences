@@ -12,7 +12,8 @@ try:
         QPushButton,
         QGroupBox,
         QRadioButton,
-        QButtonGroup
+        QButtonGroup,
+        QCheckBox
     )
 
     from PyQt6.QtCore import QTimer
@@ -34,7 +35,8 @@ except ImportError:
         QPushButton,
         QGroupBox,
         QRadioButton,
-        QButtonGroup
+        QButtonGroup,
+        QCheckBox
     )
 
     from PyQt5.QtCore import QTimer

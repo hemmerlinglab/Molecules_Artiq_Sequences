@@ -15,7 +15,8 @@ from qt_compat import (
     QPushButton,
     QGroupBox,
     QTimer,
-    QDoubleValidator
+    QDoubleValidator,
+    QCheckBox
 )
 
 class PID_GUI(QWidget):
@@ -164,7 +165,7 @@ class PID_GUI(QWidget):
             pos=self.setpoint,
             angle=0,
             pen=pg.mkPen(color="r", width=2, style=pg.QtCore.Qt.PenStyle.DashLine),
-            label="Setpoint",
+            #label="Setpoint",
             labelOpts={
                 "position": 0.9,
                 "color": "r",
