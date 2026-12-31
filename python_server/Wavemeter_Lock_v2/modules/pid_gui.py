@@ -46,6 +46,7 @@ class PID_GUI(QWidget):
 
         self.max_points = 500
 
+        self.simulator = simulator
 
         self.create_gui()
 
@@ -72,7 +73,7 @@ class PID_GUI(QWidget):
         # PID settings
         # ----------------------------------------------
 
-        settings_group  = QGroupBox("PID Settings")
+        settings_group  = QGroupBox()#"PID Settings")
         settings_layout = QGridLayout()
 
         validator = QDoubleValidator(0.0, 1000.0, 2)
@@ -264,7 +265,6 @@ class PID_GUI(QWidget):
         # controller output.
         # replace with  return self.pid_controller.output
 
-
         t = time.monotonic() - self.start_time
     
         # Simulated process variable
@@ -279,8 +279,16 @@ class PID_GUI(QWidget):
             + self.I * np.cos(t * 0.5)
         )
     
-        return self.sign * output * self.status, error
+        control_signal = float(self.sign * output * self.status)
+
+        self.laser_simu.set_voltage(control_signal)
+
+        return control_signal, self.laser_simu.get_frequency()
     
+    def add_laser_simu(self, laser):
+
+        self.laser_simu = laser
+
     ########################################################
     # Update GUI and plot
     ########################################################

@@ -38,6 +38,9 @@ class LaserSimulator:
 
         self.running = False
         self.thread = None
+        
+        self.offset_voltage = 0.0
+        self.sensitivity_slope = 1e3
 
         self.lock = threading.Lock()
 
@@ -85,7 +88,7 @@ class LaserSimulator:
             )
 
             with self.lock:
-                self.frequency = new_frequency
+                self.frequency = new_frequency + self.sensitivity_slope * self.offset_voltage
 
             # Maintain sampling rate
             next_update += self.dt
@@ -121,6 +124,9 @@ class LaserSimulator:
 
         print("Laser simulation stopped.")
 
+    def set_voltage(self, voltage):
+        self.offset_voltage = voltage
+    
     def get_frequency(self):
 
         with self.lock:

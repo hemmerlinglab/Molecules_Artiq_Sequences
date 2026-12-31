@@ -10,6 +10,8 @@ from modules.fiber_switcher_gui import Fiber_Switcher_GUI
 
 from modules.pid_gui import PID_GUI
 
+from simulators.laser import LaserSimulator
+
 class MainGUI(QMainWindow):
 
     def __init__(self):
@@ -51,7 +53,7 @@ class MainGUI(QMainWindow):
         ###########################
 
         self.simulator = True
-
+ 
         ###########################
         # Load Logger
         ###########################
@@ -65,6 +67,40 @@ class MainGUI(QMainWindow):
         self.load_gui(Fiber_Switcher_GUI, 'fiber_switcher', 'Fiber Switcher')
         self.load_gui(PID_GUI, 'pid0', 'PID 0')
         self.load_gui(PID_GUI, 'pid1', 'PID 1')
+
+        ############################################
+        # Loading drivers
+        ############################################
+
+        if self.simulator:
+            self.logger.info('Running in simulator mode ...')
+
+            self.laser0 = LaserSimulator(
+                        f0=2000,
+                        sampling_rate=100,
+                        white_noise_std=1e6,
+                        random_walk_std=1e4,
+                        linear_drift=1e4,
+                        sin_drift_amplitude=5e6,
+                        sin_drift_frequency=0.01
+                    )
+
+            self.laser0.start()
+
+            self.laser1 = LaserSimulator(
+                        f0=3000,
+                        sampling_rate=100,
+                        white_noise_std=10e6,
+                        random_walk_std=10e4,
+                        linear_drift=1e4,
+                        sin_drift_amplitude=5e6,
+                        sin_drift_frequency=0.01
+                    )
+
+            self.laser1.start()
+
+            self.guis['pid0'].add_laser_simu(self.laser0)
+            self.guis['pid1'].add_laser_simu(self.laser1)
 
         ############################################
         # Tab layout
@@ -94,19 +130,12 @@ class MainGUI(QMainWindow):
         self.layout_logger = QVBoxLayout(self.tab_logs)
 
         self.layout_logger.addWidget(self.logger.widget())
-        
-        ############################################
-        # Loading drivers
-        ############################################
-
-        if self.simulator:
-            self.logger.info('Running in simulator mode ...')
-
+       
         return
 
     #############################################################
 
-    def load_gui(self, gui_type, gui_id, gui_title):
+    def load_gui(self, gui_type, gui_id, gui_title, extra = None):
 
         gui = gui_type(gui_id, gui_title, simulator = self.simulator)
 
