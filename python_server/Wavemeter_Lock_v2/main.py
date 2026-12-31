@@ -45,7 +45,6 @@ class MainGUI(QMainWindow):
         self.tabs.addTab(self.tab_laser_lock, "Laser locks")
         self.tabs.addTab(self.tab_settings, "Settings")
         self.tabs.addTab(self.tab_logs, "Logs")
-        
 
         ###########################
         # Simulator mode
@@ -67,7 +66,9 @@ class MainGUI(QMainWindow):
         self.load_gui(PID_GUI, 'pid0', 'PID 0')
         self.load_gui(PID_GUI, 'pid1', 'PID 1')
 
-        # tab layout
+        ############################################
+        # Tab layout
+        ############################################
 
         self.main_layout.addWidget(self.tabs)
         

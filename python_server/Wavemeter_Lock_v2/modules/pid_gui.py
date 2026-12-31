@@ -31,11 +31,11 @@ class PID_GUI(QWidget):
         self.resize(850, 550)
 
         # PID parameters
-        self.setpoint = 0.0
-        self.P = 1.0
-        self.I = 0.0
-        self.sign = 1
-        self.status = 0
+        self.setpoint   = 0.0
+        self.P          = 1.0
+        self.I          = 0.0
+        self.sign       = 1
+        self.status     = 0
 
         # Plot data
         self.time_data = []
@@ -45,11 +45,13 @@ class PID_GUI(QWidget):
 
         self.max_points = 500
 
-        self.running = False
 
         self.create_gui()
 
+        #######################################
         # Update timer
+        #######################################
+        
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.update_plot)
         self.timer.start(50)  # 20 Hz
@@ -140,26 +142,6 @@ class PID_GUI(QWidget):
 
         main_layout.addLayout(output_layout)
 
-        ## ----------------------------------------------
-        ## Plot
-        ## ----------------------------------------------
-
-        #self.plot = pg.PlotWidget()
-
-        #self.plot.setBackground("w")
-        #self.plot.setTitle("PID Output", color="k", size="14pt")
-
-        #self.plot.setLabel("left", "Output")
-        #self.plot.setLabel("bottom", "Time", units="s")
-
-        #self.plot.showGrid(x=True, y=True, alpha=0.3)
-
-        #self.plot_curve = self.plot.plot(
-        #    pen=pg.mkPen(color="b", width=2)
-        #)
-
-        #main_layout.addWidget(self.plot)
-
         # ----------------------------------------------
         # Plot
         # ----------------------------------------------
@@ -176,8 +158,8 @@ class PID_GUI(QWidget):
         
         # Current measured value (blue solid line)
         self.current_curve = self.plot.plot(
-            pen=pg.mkPen(color="b", width=2),
-            name="Current Value"
+            pen  = pg.mkPen(color="b", width=2),
+            name = "Current Value"
         )
         
         # Setpoint (red dashed horizontal line)
@@ -185,7 +167,6 @@ class PID_GUI(QWidget):
             pos=self.setpoint,
             angle=0,
             pen=pg.mkPen(color="r", width=2, style=pg.QtCore.Qt.PenStyle.DashLine),
-            #label="Setpoint",
             labelOpts={
                 "position": 0.9,
                 "color": "r",
@@ -196,23 +177,6 @@ class PID_GUI(QWidget):
         self.plot.addItem(self.setpoint_line)
         
         main_layout.addWidget(self.plot)
-
-        # ----------------------------------------------
-        # Start / Stop buttons
-        # ----------------------------------------------
-
-        button_layout = QHBoxLayout()
-
-        self.start_button = QPushButton("Start")
-        self.stop_button = QPushButton("Stop")
-
-        self.start_button.clicked.connect(self.start)
-        self.stop_button.clicked.connect(self.stop)
-
-        button_layout.addWidget(self.start_button)
-        button_layout.addWidget(self.stop_button)
-
-        main_layout.addLayout(button_layout)
 
     # --------------------------------------------------
     # Apply PID settings
@@ -229,10 +193,10 @@ class PID_GUI(QWidget):
         # Update setpoint line
         self.setpoint_line.setValue(self.setpoint)
     
-        print("PID settings updated:")
-        print("Setpoint:", self.setpoint)
-        print("P:", self.P)
-        print("I:", self.I)
+        #print("PID settings updated:")
+        #print("Setpoint:", self.setpoint)
+        #print("P:", self.P)
+        #print("I:", self.I)
 
 #        def apply_settings(self):
 #
@@ -243,18 +207,6 @@ class PID_GUI(QWidget):
 #    self.pid_controller.set_setpoint(self.setpoint)
 #    self.pid_controller.set_kp(self.P)
 #    self.pid_controller.set_ki(self.I)
-
-    # --------------------------------------------------
-    # Start / Stop
-    # --------------------------------------------------
-
-    def start(self):
-
-        self.running = True
-
-    def stop(self):
-
-        self.running = False
 
     # --------------------------------------------------
     # Get PID output
@@ -281,9 +233,6 @@ class PID_GUI(QWidget):
     # --------------------------------------------------
 
     def update_plot(self):
-
-        if not self.running:
-            return
 
         # Get current output
         output = self.get_output()
