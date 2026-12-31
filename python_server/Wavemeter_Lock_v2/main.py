@@ -1,6 +1,6 @@
 import sys
 
-from qt_compat import QApplication, QMainWindow, QWidget, QHBoxLayout, QVBoxLayout
+from qt_compat import QApplication, QMainWindow, QWidget, QHBoxLayout, QVBoxLayout, QTabWidget
 
 
 # simulators
@@ -31,6 +31,18 @@ class MainGUI(QMainWindow):
         # Main vertical layout
         self.main_layout = QVBoxLayout(self.central_widget)
        
+        # Create tab widget
+        self.tabs = QTabWidget()
+
+        # Create tabs
+        self.tab_laser_lock = QWidget()
+        self.tab_settings = QWidget()
+
+        # Add tabs
+        self.tabs.addTab(self.tab_laser_lock, "Laser locks")
+        self.tabs.addTab(self.tab_settings, "Settings")
+        
+
         ###########################
         # Simulator mode
         ###########################
@@ -41,35 +53,33 @@ class MainGUI(QMainWindow):
         # Load GUIs
         ###########################
 
-        self.add_gui(Fiber_Switcher_GUI, 'fiber_switcher', 'Fiber Switcher')
-        self.add_gui(PID_GUI, 'pid0', 'PID 0')
-        self.add_gui(PID_GUI, 'pid1', 'PID 1')
+        self.load_gui(Fiber_Switcher_GUI, 'fiber_switcher', 'Fiber Switcher')
+        self.load_gui(PID_GUI, 'pid0', 'PID 0')
+        self.load_gui(PID_GUI, 'pid1', 'PID 1')
 
         # layout
+
+        self.main_layout.addWidget(self.tabs)
         
-        self.bottom_layout = QHBoxLayout()
+        #self.main_layout.addWidget(self.guis['fiber_switcher'])
+        #
+        #self.bottom_layout = QHBoxLayout()
 
-        self.main_layout.addWidget(self.guis['fiber_switcher'])
+        #self.bottom_layout.addWidget(self.guis['pid0'])
+        #
+        #self.bottom_layout.addWidget(self.guis['pid1'])
 
-        #self.main_layout.addWidget(self.pid_layout)
-
-        self.bottom_layout.addWidget(self.guis['pid0'])
-        
-        self.bottom_layout.addWidget(self.guis['pid1'])
-
-        self.main_layout.addLayout(self.bottom_layout)
+        #self.main_layout.addLayout(self.bottom_layout)
 
         return
 
     #############################################################
 
-    def add_gui(self, gui_type, gui_id, gui_title):
+    def load_gui(self, gui_type, gui_id, gui_title):
 
         gui = gui_type(gui_id, gui_title, simulator = self.simulator)
 
         self.guis[gui_id] = gui
-
-        #self.main_layout.addWidget(gui)
 
         return
     

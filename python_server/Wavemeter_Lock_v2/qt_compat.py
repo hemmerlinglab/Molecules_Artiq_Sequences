@@ -13,7 +13,8 @@ try:
         QGroupBox,
         QRadioButton,
         QButtonGroup,
-        QCheckBox
+        QCheckBox,
+        QTabWidget
     )
 
     from PyQt6.QtCore import QTimer
@@ -36,7 +37,8 @@ except ImportError:
         QGroupBox,
         QRadioButton,
         QButtonGroup,
-        QCheckBox
+        QCheckBox,
+        QTabWidget
     )
 
     from PyQt5.QtCore import QTimer
