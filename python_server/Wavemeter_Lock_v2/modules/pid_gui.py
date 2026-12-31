@@ -38,8 +38,9 @@ class PID_GUI(QWidget):
         self.status     = 0
 
         # Plot data
-        self.time_data = []
-        self.output_data = []
+        self.time_data      = []
+        self.output_data    = []
+        self.error_data     = []
 
         self.start_time = time.monotonic()
 
@@ -142,41 +143,122 @@ class PID_GUI(QWidget):
 
         main_layout.addLayout(output_layout)
 
+        ## ----------------------------------------------
+        ## Plot
+        ## ----------------------------------------------
+        #
+        #self.plot = pg.PlotWidget()
+        #
+        #self.plot.setBackground("w")
+        #self.plot.setTitle("PID Response", color="k", size="14pt")
+        #
+        #self.plot.setLabel("left", "Value")
+        #self.plot.setLabel("bottom", "Time", units="s")
+        #
+        #self.plot.showGrid(x=True, y=True, alpha=0.3)
+        #
+        ## Current measured value (blue solid line)
+        #self.current_curve = self.plot.plot(
+        #    pen  = pg.mkPen(color="b", width=2),
+        #    name = "Current Value"
+        #)
+        #
+        ## Setpoint (red dashed horizontal line)
+        #self.setpoint_line = pg.InfiniteLine(
+        #    pos=self.setpoint,
+        #    angle=0,
+        #    pen=pg.mkPen(color="r", width=2, style=pg.QtCore.Qt.PenStyle.DashLine),
+        #    labelOpts={
+        #        "position": 0.9,
+        #        "color": "r",
+        #        "fill": (255, 255, 255, 150)
+        #    }
+        #)
+        #
+        #self.plot.addItem(self.setpoint_line)
+        #
+        #main_layout.addWidget(self.plot)
+
         # ----------------------------------------------
-        # Plot
+        # Plot with two Y axes
         # ----------------------------------------------
         
         self.plot = pg.PlotWidget()
         
         self.plot.setBackground("w")
-        self.plot.setTitle("PID Response", color="k", size="14pt")
+        #self.plot.setTitle("PID Response", color="k", size="14pt")
         
-        self.plot.setLabel("left", "Value")
+        # Main (left) axis
+        self.plot.setLabel("left", "PID Output", units="")
         self.plot.setLabel("bottom", "Time", units="s")
         
         self.plot.showGrid(x=True, y=True, alpha=0.3)
         
-        # Current measured value (blue solid line)
-        self.current_curve = self.plot.plot(
-            pen  = pg.mkPen(color="b", width=2),
-            name = "Current Value"
+        # PID output curve (left axis)
+        self.output_curve = self.plot.plot(
+            pen=pg.mkPen(color="b", width=2),
+            name="PID Output"
         )
         
-        # Setpoint (red dashed horizontal line)
+        # Setpoint line (left axis)
         self.setpoint_line = pg.InfiniteLine(
             pos=self.setpoint,
             angle=0,
-            pen=pg.mkPen(color="r", width=2, style=pg.QtCore.Qt.PenStyle.DashLine),
-            labelOpts={
-                "position": 0.9,
-                "color": "r",
-                "fill": (255, 255, 255, 150)
-            }
+            pen=pg.mkPen(
+                color="b",
+                width=1,
+                style=pg.QtCore.Qt.PenStyle.DashLine
+            )
         )
         
         self.plot.addItem(self.setpoint_line)
         
+        # ----------------------------------------------
+        # Secondary Y axis (right)
+        # ----------------------------------------------
+        
+        self.plot.showAxis("right")
+        
+        self.plot.setLabel(
+            "right",
+            "PID Error",
+            color="r"
+        )
+        
+        # Create secondary ViewBox
+        self.error_view = pg.ViewBox()
+        
+        # Add secondary ViewBox to the graphics layout
+        self.plot.scene().addItem(self.error_view)
+        
+        # Link X axis to main plot
+        self.error_view.setXLink(self.plot)
+        
+        # Link secondary ViewBox geometry to main ViewBox
+        self.plot.getPlotItem().getViewBox().sigResized.connect(
+            self.update_error_view
+        )
+        
+        # Error curve (right axis)
+        self.error_curve = pg.PlotCurveItem(
+            pen=pg.mkPen(color="r", width=2)
+        )
+        
+        self.error_view.addItem(self.error_curve)
+        
+        # Add plot to layout
         main_layout.addWidget(self.plot)
+
+    def update_error_view(self):
+    
+        self.error_view.setGeometry(
+            self.plot.getPlotItem().getViewBox().sceneBoundingRect()
+        )
+    
+        self.error_view.linkedViewChanged(
+            self.plot.getPlotItem().getViewBox(),
+            self.error_view.XAxis
+        )
 
     # --------------------------------------------------
     # Apply PID settings
@@ -228,14 +310,32 @@ class PID_GUI(QWidget):
 
         return self.sign * output * self.status
 
+    def get_output(self):
+    
+        t = time.monotonic() - self.start_time
+    
+        # Simulated process variable
+        measured_value = 0.5 * np.sin(t * 0.5)
+    
+        # PID error
+        error = self.setpoint - measured_value
+    
+        # Simulated PID output
+        output = (
+            self.P * error
+            + self.I * np.cos(t * 0.5)
+        )
+    
+        return self.sign * output * self.status, error
+    
     # --------------------------------------------------
     # Update GUI and plot
     # --------------------------------------------------
 
     def update_plot(self):
 
-        # Get current output
-        output = self.get_output()
+        # Get PID output and error
+        output, error = self.get_output()
 
         # Update numerical display
         self.output_display.setText(f"{output:.3f}")
@@ -245,28 +345,35 @@ class PID_GUI(QWidget):
 
         self.time_data.append(t)
         self.output_data.append(output)
+        self.error_data.append(error)
 
         # Limit stored data
         if len(self.time_data) > self.max_points:
 
             self.time_data.pop(0)
             self.output_data.pop(0)
+            self.error_data.pop(0)
 
-        # Update graph
-        self.current_curve.setData(
+        # Update PID output (left axis)
+        self.output_curve.setData(
             self.time_data,
             self.output_data
         )
-        
+
+        # Update PID error (right axis)
+        self.error_curve.setData(
+            self.time_data,
+            self.error_data
+        )
+
         # Scroll graph
         if self.time_data:
+
             self.plot.setXRange(
                 max(0, t - 10),
                 t,
                 padding=0
-        )
-        
-       
+            )
 
 # ------------------------------------------------------
 # Run application
