@@ -34,6 +34,8 @@ class PID_GUI(QWidget):
         self.setpoint = 0.0
         self.P = 1.0
         self.I = 0.0
+        self.sign = 1
+        self.status = 0
 
         # Plot data
         self.time_data = []
@@ -62,14 +64,15 @@ class PID_GUI(QWidget):
         
         main_layout.addWidget(QLabel(self.title))
 
+       
         # ----------------------------------------------
         # PID settings
         # ----------------------------------------------
 
-        settings_group = QGroupBox("PID Settings")
+        settings_group  = QGroupBox("PID Settings")
         settings_layout = QGridLayout()
 
-        validator = QDoubleValidator()
+        validator = QDoubleValidator(0.0, 1000.0, 2)
 
         # Setpoint
         settings_layout.addWidget(QLabel("Setpoint:"), 0, 0)
@@ -92,11 +95,28 @@ class PID_GUI(QWidget):
         self.i_input.setValidator(validator)
         settings_layout.addWidget(self.i_input, 2, 1)
 
-        # Apply button
-        self.apply_button = QPushButton("Apply Settings")
-        self.apply_button.clicked.connect(self.apply_settings)
+        # PID on/off
+        settings_layout.addWidget(QLabel("PID On"), 0, 3)
+        self.pid_status = QCheckBox()
+        settings_layout.addWidget(self.pid_status, 0, 4)
+       
+        # PID sign
+        settings_layout.addWidget(QLabel("Sign"), 1, 3)
+        self.pid_sign = QCheckBox()
+        settings_layout.addWidget(self.pid_sign, 1, 4)
 
-        settings_layout.addWidget(self.apply_button, 3, 0, 1, 2)
+        ## Apply button
+        #self.apply_button = QPushButton("Apply Settings")
+        
+        # Connect all changes to the same callback
+
+        self.pid_sign.toggled.connect(self.apply_settings)
+        self.pid_status.toggled.connect(self.apply_settings)
+        self.setpoint_input.editingFinished.connect(self.apply_settings)
+        self.p_input.editingFinished.connect(self.apply_settings)
+        self.i_input.editingFinished.connect(self.apply_settings)
+
+        #settings_layout.addWidget(self.apply_button, 3, 0, 1, 2)
 
         settings_group.setLayout(settings_layout)
 
@@ -203,6 +223,8 @@ class PID_GUI(QWidget):
         self.setpoint = float(self.setpoint_input.text())
         self.P = float(self.p_input.text())
         self.I = float(self.i_input.text())
+        self.sign = 1 if self.pid_sign.isChecked() == True else -1
+        self.status = float(self.pid_status.isChecked()) 
     
         # Update setpoint line
         self.setpoint_line.setValue(self.setpoint)
@@ -252,7 +274,7 @@ class PID_GUI(QWidget):
             + self.I * np.cos(t * 0.5)
         )
 
-        return output
+        return self.sign * output * self.status
 
     # --------------------------------------------------
     # Update GUI and plot
