@@ -143,42 +143,6 @@ class PID_GUI(QWidget):
 
         main_layout.addLayout(output_layout)
 
-        ## ----------------------------------------------
-        ## Plot
-        ## ----------------------------------------------
-        #
-        #self.plot = pg.PlotWidget()
-        #
-        #self.plot.setBackground("w")
-        #self.plot.setTitle("PID Response", color="k", size="14pt")
-        #
-        #self.plot.setLabel("left", "Value")
-        #self.plot.setLabel("bottom", "Time", units="s")
-        #
-        #self.plot.showGrid(x=True, y=True, alpha=0.3)
-        #
-        ## Current measured value (blue solid line)
-        #self.current_curve = self.plot.plot(
-        #    pen  = pg.mkPen(color="b", width=2),
-        #    name = "Current Value"
-        #)
-        #
-        ## Setpoint (red dashed horizontal line)
-        #self.setpoint_line = pg.InfiniteLine(
-        #    pos=self.setpoint,
-        #    angle=0,
-        #    pen=pg.mkPen(color="r", width=2, style=pg.QtCore.Qt.PenStyle.DashLine),
-        #    labelOpts={
-        #        "position": 0.9,
-        #        "color": "r",
-        #        "fill": (255, 255, 255, 150)
-        #    }
-        #)
-        #
-        #self.plot.addItem(self.setpoint_line)
-        #
-        #main_layout.addWidget(self.plot)
-
         # ----------------------------------------------
         # Plot with two Y axes
         # ----------------------------------------------
