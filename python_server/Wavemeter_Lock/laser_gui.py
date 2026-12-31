@@ -70,8 +70,8 @@ class App(QWidget):
                 'fiber_server_ip' : '192.168.42.20',
                 'fiber_server_port' : 65000,
                 'lasers' : [
-                {'id' : 'Davos',    'init_freq' : '384.228000', 'channel' : 1, 'step_size' : '500'},
-                {'id' : 'Hodor',    'init_freq' : '389.484000', 'channel' : 2, 'step_size' : '500'},
+                {'id' : 'Davos',    'init_freq' : '371.778616', 'channel' : 1, 'step_size' : '500'},
+                {'id' : 'Hodor',    'init_freq' : '393.6566', 'channel' : 2, 'step_size' : '500'},
 		        {'id' : 'Daenerys', 'init_freq' : '286.582833', 'channel' : 3, 'step_size' : '100'},
                     ]
                 }
@@ -142,8 +142,8 @@ class App(QWidget):
             vbox.addWidget(QLabel('Frequency Set Point (THz)'))
             vbox.addWidget(set_point)
 
-            self.laser_set_points[str(laser['channel'])] = set_point
-       
+            self.laser_set_points[str(laser['channel'])] = set_point.text()
+
             # define actions
             laser_scan.valueChanged.connect(partial(self.single_step_update, single_step))
             laser_scan.valueChanged.connect(partial(self.set_point_update, laser['channel'], set_point, laser_offset, laser_scan))
@@ -195,9 +195,14 @@ class App(QWidget):
        
        if btn.isChecked() and not self.debug_mode:
        
-           print('Switching fiber switch to channel ...' + str(btn.text()))
+           new_channel = int(btn.text())
            
-           switch_fiber_channel(self.opts, int(btn.text()), wait_time = None, manual_switch = True)
+           print('Switching fiber switch to channel ...' + str(new_channel))
+           
+           #switch_fiber_channel(self.opts, new_channel, wait_time = 50/1e3, manual_switch = True)
+            
+           if not self.laser_set_points == {}:
+               self.send_setpoint(new_channel, float(self.laser_set_points[str(new_channel)]), do_switch = True)
 
        return
 
@@ -246,6 +251,8 @@ class App(QWidget):
         message = "{0:1d},{1:.9f},{2:1d},{3:3d}".format(int(channel), float(frequency), int(switch), int(wait_time))
         #if self.debug_mode:
         #    print(message)
+
+        self.laser_set_points[str(channel)] = frequency
 
         print('Sending new setpoint for channel {1}: {0:.6f}'.format(frequency, channel))
         self.send_message_via_socket(message, self.setpoint_server_addr, self.setpoint_server_port)

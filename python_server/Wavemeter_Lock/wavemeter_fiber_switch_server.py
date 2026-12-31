@@ -22,20 +22,33 @@ from network_tools  import *
 
 def init_distribution_servers(opts):
 
+    ############################
     # init wavemeter
+    ############################
+
     wlm = WavelengthMeter()
 
+    ############################
     # init fiber switcher
+    ############################
+    
     fib = Fiber(opts['fiber_switcher_com_port'])
 
+    ############################
     # init wavemeter servers
+    ############################
+    
     dist_sockets = []
     for k in range(len(opts['dist_sockets'])):    
 
         dist_sockets.append(bind_socket(opts['wavemeter_server_ip'], opts['dist_sockets'][k]['port']))
 
+    ############################
     # init fiber switcher server
+    ############################
+    
     sock_fiber = bind_socket(opts['fiber_server_ip'], opts['fiber_server_port'])
+
 
     return (wlm, dist_sockets, sock_fiber, fib)
 
@@ -334,6 +347,7 @@ def run_fiber_switcher_server(opts, sock, fib, wlm):
 ###############################################################################
 
 if __name__ == '__main__':
+    
     opts = {
         'fiber_switcher_com_port'   : 'COM8',
         'fiber_server_ip'           : '192.168.42.20',
