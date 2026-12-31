@@ -1,7 +1,9 @@
 import sys
 
-from qt_compat import QApplication, QMainWindow, QWidget, QHBoxLayout, QVBoxLayout, QTabWidget
+from qt_compat import QApplication, QMainWindow, QWidget, QHBoxLayout, QVBoxLayout, QTabWidget, QPlainTextEdit
 
+# logger
+from modules.logger import Logger
 
 # simulators
 from modules.fiber_switcher_gui import Fiber_Switcher_GUI
@@ -37,10 +39,12 @@ class MainGUI(QMainWindow):
         # Create tabs
         self.tab_laser_lock = QWidget()
         self.tab_settings   = QWidget()
+        self.tab_logs       = QWidget()
 
         # Add tabs
         self.tabs.addTab(self.tab_laser_lock, "Laser locks")
         self.tabs.addTab(self.tab_settings, "Settings")
+        self.tabs.addTab(self.tab_logs, "Logs")
         
 
         ###########################
@@ -48,7 +52,13 @@ class MainGUI(QMainWindow):
         ###########################
 
         self.simulator = True
-        
+
+        ###########################
+        # Load Logger
+        ###########################
+
+        self.logger = Logger()
+
         ###########################
         # Load GUIs
         ###########################
@@ -57,10 +67,13 @@ class MainGUI(QMainWindow):
         self.load_gui(PID_GUI, 'pid0', 'PID 0')
         self.load_gui(PID_GUI, 'pid1', 'PID 1')
 
-        # layout
+        # tab layout
 
         self.main_layout.addWidget(self.tabs)
         
+        ############################################
+        # Laser Lock Tab Layout
+        ############################################
 
         self.layout_laser_lock = QVBoxLayout(self.tab_laser_lock)
 
@@ -71,7 +84,22 @@ class MainGUI(QMainWindow):
         self.layout_laser_lock_bottom.addWidget(self.guis['pid0'])
         self.layout_laser_lock_bottom.addWidget(self.guis['pid1'])
 
-        #self.main_layout.addLayout(self.bottom_layout)
+        self.layout_laser_lock.addLayout(self.layout_laser_lock_bottom)
+
+        ############################################
+        # Logger Layout
+        ############################################
+
+        self.layout_logger = QVBoxLayout(self.tab_logs)
+
+        self.layout_logger.addWidget(self.logger.widget())
+        
+        ############################################
+        # Loading drivers
+        ############################################
+
+        if self.simulator:
+            self.logger.info('Running in simulator mode ...')
 
         return
 
