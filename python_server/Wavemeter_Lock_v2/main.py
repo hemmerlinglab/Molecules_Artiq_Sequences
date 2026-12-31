@@ -36,7 +36,7 @@ class MainGUI(QMainWindow):
 
         # Create tabs
         self.tab_laser_lock = QWidget()
-        self.tab_settings = QWidget()
+        self.tab_settings   = QWidget()
 
         # Add tabs
         self.tabs.addTab(self.tab_laser_lock, "Laser locks")
@@ -61,13 +61,15 @@ class MainGUI(QMainWindow):
 
         self.main_layout.addWidget(self.tabs)
         
-        #self.main_layout.addWidget(self.guis['fiber_switcher'])
-        #
-        #self.bottom_layout = QHBoxLayout()
 
-        #self.bottom_layout.addWidget(self.guis['pid0'])
-        #
-        #self.bottom_layout.addWidget(self.guis['pid1'])
+        self.layout_laser_lock = QVBoxLayout(self.tab_laser_lock)
+
+        self.layout_laser_lock.addWidget(self.guis['fiber_switcher'])
+        
+        self.layout_laser_lock_bottom = QHBoxLayout()
+        
+        self.layout_laser_lock_bottom.addWidget(self.guis['pid0'])
+        self.layout_laser_lock_bottom.addWidget(self.guis['pid1'])
 
         #self.main_layout.addLayout(self.bottom_layout)
 
