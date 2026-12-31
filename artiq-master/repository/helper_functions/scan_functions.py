@@ -343,13 +343,13 @@ def _scan_velocity(self, val, scan_values, scan_check = False):
         return (scan_values[0] < scan_values[-1]) and (min(scan_values) >= 0.0) and (max(scan_values) >= 0.0) and limit_check(self.scanning_parameter, scan_values, [-10.0e3, 10.0e3]) # in MHz
     
     else:
-
         # add specific code for parameter change here, including any necessary wait times
         
         # calculate the frequency shift from the current velocity setpoint
 
         # the factor of 0.5 is from the translation to the IR
         freq_val = 0.5 * (self.current_velocity_frequency_shift)/1e6 # in MHz
+        # freq_val = 0.5 * val/1e6 # in MHz
 
         frequency = self.offset_laser_Hodor + freq_val/1.0e6 # in THz
 

@@ -14,6 +14,7 @@ from my_prepare_functions import my_prepare
 from my_analyze_functions import my_analyze
 from my_run_functions     import my_run
 from my_build_functions   import my_setattr
+from my_instrument_functions import set_single_laser
 
 ###################################################################################
 # Experiment
@@ -75,9 +76,9 @@ class General_Scan(EnvExperiment):
 
         hlp_wait_time = self.relock_wait_time
 
-        set_single_laser('Davos', self.offset_laser_Davos, do_switch = True, wait_time = hlp_wait_time)
+        set_single_laser(self, 'Davos', self.offset_laser_Davos, do_switch = True, wait_time = hlp_wait_time)
         
-        set_single_laser('Hodor', self.current_abs_setpoint_hodor, do_switch = True, wait_time = hlp_wait_time)
+        set_single_laser(self, 'Hodor', self.current_abs_setpoint_hodor, do_switch = True, wait_time = hlp_wait_time)
 
         return
 

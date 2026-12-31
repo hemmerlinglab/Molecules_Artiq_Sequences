@@ -15,6 +15,8 @@ from my_run_functions     import my_run_slowing_Siglent, my_run_slowing_DDS
 from base_dds_sequences   import dds_on, dds_off
 
 from my_build_functions   import my_setattr
+from my_instrument_functions import set_single_laser
+
 
 ###################################################################################
 # Experiment
@@ -76,10 +78,18 @@ class Slowing_Scan(EnvExperiment):
             # dds_off(self)
             self.bk4053.off(channel = 1) # AOM always off
             self.awg.off(channel = 2) # AOM always off
+            hlp_wait_time = self.relock_wait_time
+
+            set_single_laser(self, 'Davos', self.offset_laser_Davos, do_switch = True, wait_time = hlp_wait_time)
+        
+            set_single_laser(self, 'Hodor', self.current_abs_setpoint_hodor, do_switch = True, wait_time = hlp_wait_time)
+
+            
 
         else:
             print('Configuration not defined.')
             asd
+            
         
          
 

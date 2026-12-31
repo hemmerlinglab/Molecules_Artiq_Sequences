@@ -13,6 +13,7 @@ from process_and_readout_data import readout_data, check_shot, average_data, upd
 from scan_functions           import scan_parameter
 from my_instrument_functions  import move_yag_mirror, prepare_dds_ramp, set_single_laser, prepare_bk4053, program_siglent_ramp
 
+
 ###################################################################################
 
 def my_run_slowing_Siglent(self):
@@ -41,6 +42,7 @@ def my_run_slowing_Siglent(self):
             self.scan_index = my_ind
 
             self.scheduler.pause()
+            print(len(self.scan_values))
   
 
 
@@ -68,7 +70,7 @@ def my_run_slowing_Siglent(self):
 
                 frequency = self.offset_laser_Hodor + freq_val/1.0e6 # in THz
 
-                set_single_laser('Hodor', frequency, do_switch = False, wait_time = self.relock_wait_time)
+                # set_single_laser('Hodor', frequency, do_switch = False, wait_time = self.relock_wait_time)
 
 
             ###########################################
