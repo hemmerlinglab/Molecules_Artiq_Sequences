@@ -254,28 +254,17 @@ class PID_GUI(QWidget):
 #    self.pid_controller.set_kp(self.P)
 #    self.pid_controller.set_ki(self.I)
 
-    # --------------------------------------------------
-    # Get PID output
-    # --------------------------------------------------
-
+    ########################################################
+    # Get output of the PID
+    ########################################################
+    
     def get_output(self):
-
+    
         # Replace this function with your actual PID
         # controller output.
         # replace with  return self.pid_controller.output
 
-        t = time.monotonic() - self.start_time
 
-        output = (
-            self.setpoint
-            + self.P * np.sin(t)
-            + self.I * np.cos(t * 0.5)
-        )
-
-        return self.sign * output * self.status
-
-    def get_output(self):
-    
         t = time.monotonic() - self.start_time
     
         # Simulated process variable
@@ -292,9 +281,9 @@ class PID_GUI(QWidget):
     
         return self.sign * output * self.status, error
     
-    # --------------------------------------------------
+    ########################################################
     # Update GUI and plot
-    # --------------------------------------------------
+    ########################################################
 
     def update_plot(self):
 
